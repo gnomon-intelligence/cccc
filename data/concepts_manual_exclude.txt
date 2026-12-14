@@ -1,0 +1,638 @@
+# Manual review exclusions for data/build_concepts.py (one entry per line; reviewed by hand).
+# Entries judged mundane, unclear, awkward to say, or too close in meaning to another entry.
+elixir life
+harmony spheres
+pillars creation
+tragedy commons
+philosopher stone
+will wisp
+barium meal
+a cemetery of ships
+the treasury of pirates
+siege tower
+code talkers
+sky father
+straitjacket escape
+ship of fools
+ozone hole healing
+crown of wild thorns
+road of bones
+cyclops one eye
+change blindness gorilla
+runner high rush
+heavy metal
+carrington event
+kreutz family
+challenger deep
+chalk giant
+kitchen garden
+graphite pencil
+cable car
+potato clock
+coin toss
+bucket of tadpoles
+ladybird on a leaf
+sheepdog herding the flock
+smoke from a teapot
+the jangle of keys
+stairway to the attic
+box of forgotten letters
+basket of wild mushrooms
+bowl of cherry blossoms
+frost on a pumpkin
+candle in the window
+cobwebs in the rafters
+revolving door spin
+reel tape spool
+cassette tape hiss
+writing slate
+wattle fence
+palm leaf
+lime kiln
+gong buoy
+whistle buoy
+ear popping altitude
+coffee cherry drying
+hemp rope coil
+plumb line drop
+spirit level bubble
+ticker tape parade
+logarithm table book
+hedgehog leaf nest
+chipmunk cheek pouches
+gopher mound trail
+earthworm castings mound
+daydream drift away
+sleepwalking midnight stroll
+yawn contagion spread
+sneeze sunlight reflex
+hiccup reflex mystery
+bumblebee in foxglove
+oxen yoked to ploughs
+llamas on mountain terraces
+camels kneeling at oasis
+grass skirt dance
+lucky cat waving
+cicada shell husk
+normal distribution
+place value
+glow powder
+mood ring
+megaphone cone
+listening ear
+gallium spoon
+indium foil
+titanium alloy
+tellurium tint
+yttrium magnet
+lithium spark
+potassium flash
+strontium flare
+osmium density
+palladium sponge
+iridium layer
+antimony glaze
+bentonite swell
+bauxite hill
+laterite red
+apatite prism
+feldspar sparkle
+abacus bead clicking
+albatross sky dance
+behemoth grassland giant
+bark cloth mallet
+bonsai pine twist
+magic beans trade
+glass slipper fit
+flying ship crew
+gingerbread cottage path
+mermaid singing sailors
+star maiden weaver
+wishing star promise
+talking mirror wall
+sawing in half
+roc carrying elephants
+sphinx asking riddles
+key to everything
+world below ground
+pool of reflection
+lunar mass driver
+direct imaging glare
+spoke shadows rings
+scattered disk objects
+hot spot chain
+crab spider camouflage
+robber fly ambush
+tiger beetle sprint
+stag beetle jousting
+rhinoceros beetle strength
+spitting spider glue
+ogre faced spider
+water boatman rowing
+diving beetle bubble
+velvet worm slime
+tarantula molting skin
+midge swarm tower
+mole tunnel network
+rabbit warren maze
+hydra budding polyp
+whale shark spots
+frilled shark coils
+dumbo octopus fins
+the archaeology of trash
+acorn becoming an oak
+garnet sand
+indium foil
+alum crystals
+active nucleus
+alabaster lamp
+anvil ring
+chasing tool
+cliff path
+coiled basket
+counting rope
+gamma camera
+glaze ice
+hidden pass
+infinity symbol
+invented script
+lapis pigment
+saddle stitching
+sailor knots
+skin boat
+tally stick
+type foundry
+zero symbol
+zigzag path
+binaural beats
+gambler fallacy
+drunkard walk
+orange stacking
+bottle tree
+digesting duck
+dippy bird
+first light
+small hours
+eternal flame
+twin paradox
+turtle world
+quest motif
+hag stone
+soft repeater
+compass storm
+heron at the shoreline
+dragonfly over lily pads
+pigeons homing across continents
+reindeer pulling a sledge
+geese in a skein
+fossils in a cliff
+plate of glowing coals
+handful of ancient coins
+suitcase full of seashells
+the logbook of explorers
+an emporium of oddities
+the great dark spot
+the clocks on satellites
+the rogue planet drift
+spoonful of honey
+fire and ice
+endless summer day
+cryogenic sleep pod
+blind spot test
+reel tape spool
+tin foil recording
+covered bridge lattice
+felt yurt walls
+dry stone wall
+paper charm talisman
+canister
+dispatch
+gadget
+gazette
+ledger
+passport
+press
+quiz
+relay
+valve
+lamppost
+megaphone
+motorcade
+pincushion
+paddock
+haystack
+greyhound
+lumberjack
+cobbler
+garret
+gangway
+landmark
+bandstand
+balcony
+marmalade
+nutcracker
+rocking
+scaffold
+shingle
+thimble
+taxidermy
+tournament
+poltergeist
+frankincense
+mandrake
+bullseye
+banner
+anthem
+upland
+fortnight
+outpost
+trawler
+checksum
+figurine
+jigsaw
+ferris
+sorrel
+eavesdrop
+guildhall
+spar
+stilt
+quiver
+press
+artifact
+aardvark
+buzzard
+chickadee
+cougar
+crocodile
+dingo
+emu
+gibbon
+ibex
+impala
+jackdaw
+lemming
+llama
+lynx
+mallard
+meerkat
+mink
+muskrat
+ocelot
+orangutan
+panther
+partridge
+pheasant
+quail
+robin
+rook
+snipe
+thrush
+turtle
+weasel
+wildcat
+wombat
+aubergine
+balloon
+banjo
+alder
+elm
+linden
+petunia
+marigold
+tulip
+dahlia
+daffodil
+chattering teeth
+coin flip
+cardboard rocket
+burial mound
+barking deer
+grunting fish
+mewing gulls
+honking geese
+dog days
+ear trumpet
+hedge laying
+writing on the wall
+pyramid in the jungle
+smoke rising from chimneys
+lucky horseshoe
+enigmatic smile
+nebulous dream
+gargantuan whale
+farming fish
+counting crow
+mason bee
+camel train
+epiphany
+gumdrop
+hatbox
+pinafore
+dumbwaiter
+cablecar
+eldritch
+xenon headlamp glow
+zany fiddler crab
+wistful foghorn
+quixotic voyage
+vivid coral spawn
+juggling sea lions
+walnut cabinet
+steel drum
+striped zebra
+cotton clouds
+linen map
+hemp sail
+ebony keys
+climbing rose
+layered rock
+condensing cloud
+dissolving salt
+growing crystal
+evaporating lake
+ethereal music
+filtered sunlight
+auroral oval
+flickering aurora
+southern lights
+satellite galaxy
+swirling galaxy
+a galaxy of plankton
+pearl in an oyster
+the patience of oysters
+meadow full of fireflies
+quivering aspen leaves
+shooting star
+veil of stars
+vineyard of stars
+partial eclipse crescents
+the last total eclipse
+pinhole crescents ground
+crescent shadows leaves
+shadow bands shimmer
+eclipsing binary dance
+bipolar outflow jets
+quasar jet beam
+trumpeting cranes
+wetland alive with cranes
+buzzing cicadas
+the crescendo of cicadas
+chirping crickets
+loons calling at dusk
+owl calling at midnight
+the alphabet of whales
+bowhead whale age
+kingdom of ice
+glittering frost
+whistling sand walk
+star sand grains
+racing rocks
+balancing rock edge
+perched boulder
+mushroom rock cap
+pumice stone
+snowflake that never melts
+spring that never freezes
+iridescent shell
+elves halo
+mirage island
+looming effect
+shimmering heat
+exploding lake gas
+serene glacier lake
+lake of dreams
+blanket of morning mist
+tea terrace mist
+misty fjord
+a cradle of volcanoes
+spatter cone
+spouting horn roar
+hissing geyser
+gurgling spring
+sulfur springs
+steaming vents
+fiery sunset
+reef visible from orbit
+sundial shadow
+mottled light
+harvest of light
+ladder of light
+eagle above the canyon
+echo of the canyon
+moaning wind
+gate of the winds
+doldrums calm
+dog sled
+gas giant storms
+the anatomy of hurricanes
+sleet storm
+downpour
+the fingerprint of thunder
+rotor cloud
+ash cloud
+desert locust wings
+gnat cloud dance
+cloud of moths
+quantum foam bubbles
+barber paradox
+preface paradox
+grue puzzle
+narcissistic numbers
+normal number
+fixed point
+neutron drip
+degenerate matter
+cosmic inflation stretch
+big crunch reversal
+brass automaton
+writing automaton
+drawing machine
+calculating engine
+ancient computer
+card weaving
+feather cloak weaving
+vanadium steel
+quenching steel
+engraved plate
+lithograph stone
+inlaid marble
+leaded window
+fairground organ
+substitution cipher
+oil lamp clock
+mangrove root maze
+glow of the abyss
+leviathan deep sea
+symphony of the deep
+restless ocean
+rising sea
+swaying kelp
+seagrass meadow sway
+cuttlefish color pulse
+translucent shrimp
+march of the penguins
+nightingale before the dawn
+droning bees
+the tallest tree alive
+the oldest living thing
+upside down tree
+avenue of giants
+the loudest animal alive
+dragon guarding treasure
+recurring dream house
+memory palace walk
+theater of memory
+road to nowhere
+moat bridge
+pontoon bridge chain
+zigzag tea bridge
+moss garden stillness
+tidal pool garden
+thermoelectric glow
+jukebox neon glow
+phosphor screen
+fox wedding
+shapeshifting raccoon dog
+centaur archer gallop
+yeti mountain footprints
+changeling in cradle
+stick insect disguise
+sky mirror flats
+meridian line floor
+lichen two lives
+eel ocean odyssey
+shell beach drift
+siphon flow trick
+goosebumps shiver chill
+absolute zero chill
+capillary action climb
+habitable zone search
+cepheid yardstick stars
+sunflower sun tracking
+iron filing patterns
+mimosa leaf folding
+dry line
+ultra diffuse
+great filter question
+opposition surge
+pressure drop
+rockfall
+drought
+oxidation
+pastel
+pottery
+harbor
+inlet
+sponge
+remora shark ride
+basking shark plankton
+parrot word mimicry
+beetle shell
+barking gecko
+grebe mirror dance
+signal from space
+pulse of the planet
+dwarf planet frontier
+the edge of chaos
+the music of chance
+the speed of thought
+the tempo of heartbeats
+the taste of starlight
+the friction of glaciers
+the migration of continents
+the lullaby of tides
+window into another season
+an encyclopedia of knots
+an alchemy of clay
+an ocean of grass
+prairie
+peridot gem
+splice rope
+sloop
+skiff
+treasure fleet
+blimp
+watch tower
+stockade
+archway
+chasm
+emporium
+wonder room
+birthday attack
+fountain of youth
+horn of plenty
+tightrope walk
+toboggan
+underworld journey
+symbiotic fungus
+banyan sprawl
+thicket
+tadpoles becoming frogs
+metamorphosis
+positron
+infrared camera
+hand stencil
+mapping the ocean floor
+caravan trail
+blinking beacon
+boat made of paper
+paper engineering
+bronze gears
+column of rising smoke
+compass rose design
+sheer luck
+pure chance
+ancient olive tree
+overgrown garden path
+budding spring branches
+bleating spring lambs
+buzzing summer meadow
+lingering summer evenings
+showstopper
+footprints across the lawn
+cardamom buns
+bread rising overnight
+gut feeling
+cheeky wink
+dimpled smile
+giggle fit
+easy as pie
+kiln opening day
+sculptor chisel
+an orchard in blossom
+rubber duck race
+paper boat race
+footsteps in fresh snow
+unexpected hanging
+auburn autumn leaves
+crunchy autumn leaves
+a meadow at midnight
+seafloor spreading
+custard pie
+apple picking season
+lark rising at daybreak
+tangerine sunset sky
+flaky pastry layers
+gooey chocolate brownies
+frothy milk foam
+chunky knit sweater
+wooden toy train
+# quality cuts 13-Dec 13:00 (mundane)
+zipper
+colander
+espresso
+papaya
+apricot
+walnut
+lever
+wedge
+drizzle
+corduroy
+a freshly sharpened pencil
+lemonade
+waffle
+# cluster trims 13-Dec 13:25 (figures of speech, music)
+euphemism
+epigram
+minuet
+organ grinder

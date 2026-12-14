@@ -1,0 +1,257 @@
+{
+ "tool": "Proverif 2.05. Cryptographic protocol verifier, by Bruno Blanchet, Vincent Cheval, and Marc Sylvestre",
+ "variants": [
+  {
+   "name": "01_pinned",
+   "description": "Pinned (pre-verified) hybrid identity keys, honest KEM",
+   "seconds": 2.9,
+   "results": [
+    {
+     "query": "secrecy of Alice session key (attacker(secA))",
+     "verdict": "PROVEN (true)",
+     "raw": "not attacker(secA[]) is true."
+    },
+    {
+     "query": "secrecy of Bob session key (attacker(secB))",
+     "verdict": "PROVEN (true)",
+     "raw": "not attacker(secB[]) is true."
+    },
+    {
+     "query": "injective agreement: Alice accepts Bob => Bob ran with Alice (same transcript and ss)",
+     "verdict": "PROVEN (true)",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is true."
+    },
+    {
+     "query": "injective agreement: Bob accepts Alice => Alice ran with Bob (same transcript and ss)",
+     "verdict": "PROVEN (true)",
+     "raw": "inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is true."
+    }
+   ],
+   "n_results": 4
+  },
+  {
+   "name": "02_unpinned",
+   "description": "No identity pinning: each party accepts any peer key (phase-3-like, SAS not modelled)",
+   "seconds": 3.8,
+   "results": [
+    {
+     "query": "secrecy of Alice session key (attacker(secA))",
+     "verdict": "CANNOT BE PROVEN",
+     "raw": "not attacker(secA[]) cannot be proved."
+    },
+    {
+     "query": "secrecy of Bob session key (attacker(secB))",
+     "verdict": "FALSE (attack found)",
+     "raw": "not attacker(secB[]) is false."
+    },
+    {
+     "query": "injective agreement: Alice accepts Bob => Bob ran with Alice (same transcript and ss)",
+     "verdict": "FALSE (attack found)",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is false."
+    },
+    {
+     "query": "injective agreement: Bob accepts Alice => Alice ran with Bob (same transcript and ss)",
+     "verdict": "(even event(AcceptA(a,b,t,k)) ==> event(RunB(a,b,t,k)) is false.)",
+     "raw": "(even event(AcceptA(a,b,t,k)) ==> event(RunB(a,b,t,k)) is false.)"
+    }
+   ],
+   "n_results": 6
+  },
+  {
+   "name": "03_leak_ed25519",
+   "description": "Pinned; both Ed25519 identity keys leaked from the start (classical signature break)",
+   "seconds": 1.2,
+   "results": [
+    {
+     "query": "secrecy of Alice session key (attacker(secA))",
+     "verdict": "PROVEN (true)",
+     "raw": "not attacker(secA[]) is true."
+    },
+    {
+     "query": "secrecy of Bob session key (attacker(secB))",
+     "verdict": "PROVEN (true)",
+     "raw": "not attacker(secB[]) is true."
+    },
+    {
+     "query": "injective agreement: Alice accepts Bob => Bob ran with Alice (same transcript and ss)",
+     "verdict": "PROVEN (true)",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is true."
+    },
+    {
+     "query": "injective agreement: Bob accepts Alice => Alice ran with Bob (same transcript and ss)",
+     "verdict": "PROVEN (true)",
+     "raw": "inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is true."
+    }
+   ],
+   "n_results": 4
+  },
+  {
+   "name": "04_leak_mldsa",
+   "description": "Pinned; both ML-DSA-65 identity keys leaked from the start (PQ signature break)",
+   "seconds": 1.4,
+   "results": [
+    {
+     "query": "secrecy of Alice session key (attacker(secA))",
+     "verdict": "PROVEN (true)",
+     "raw": "not attacker(secA[]) is true."
+    },
+    {
+     "query": "secrecy of Bob session key (attacker(secB))",
+     "verdict": "PROVEN (true)",
+     "raw": "not attacker(secB[]) is true."
+    },
+    {
+     "query": "injective agreement: Alice accepts Bob => Bob ran with Alice (same transcript and ss)",
+     "verdict": "PROVEN (true)",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is true."
+    },
+    {
+     "query": "injective agreement: Bob accepts Alice => Alice ran with Bob (same transcript and ss)",
+     "verdict": "PROVEN (true)",
+     "raw": "inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is true."
+    }
+   ],
+   "n_results": 4
+  },
+  {
+   "name": "05_leak_both_sigs",
+   "description": "Pinned; BOTH signature keys of both parties leaked (total identity compromise)",
+   "seconds": 1.1,
+   "results": [
+    {
+     "query": "secrecy of Alice session key (attacker(secA))",
+     "verdict": "FALSE (attack found)",
+     "raw": "not attacker(secA[]) is false."
+    },
+    {
+     "query": "secrecy of Bob session key (attacker(secB))",
+     "verdict": "FALSE (attack found)",
+     "raw": "not attacker(secB[]) is false."
+    },
+    {
+     "query": "injective agreement: Alice accepts Bob => Bob ran with Alice (same transcript and ss)",
+     "verdict": "FALSE (attack found)",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is false."
+    },
+    {
+     "query": "injective agreement: Bob accepts Alice => Alice ran with Bob (same transcript and ss)",
+     "verdict": "(even event(AcceptA(a,b,t,k)) ==> event(RunB(a,b,t,k)) is false.)",
+     "raw": "(even event(AcceptA(a,b,t,k)) ==> event(RunB(a,b,t,k)) is false.)"
+    }
+   ],
+   "n_results": 6
+  },
+  {
+   "name": "06_forward_secrecy",
+   "description": "Pinned; all long-term keys leaked AFTER the sessions (phase 1)",
+   "seconds": 4.3,
+   "results": [
+    {
+     "query": "secrecy of Alice session key (attacker(secA))",
+     "verdict": "PROVEN (true)",
+     "raw": "not attacker_p1(secA[]) is true."
+    },
+    {
+     "query": "secrecy of Bob session key (attacker(secB))",
+     "verdict": "PROVEN (true)",
+     "raw": "not attacker_p1(secB[]) is true."
+    },
+    {
+     "query": "injective agreement: Alice accepts Bob => Bob ran with Alice (same transcript and ss)",
+     "verdict": "PROVEN (true)",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is true."
+    },
+    {
+     "query": "injective agreement: Bob accepts Alice => Alice ran with Bob (same transcript and ss)",
+     "verdict": "PROVEN (true)",
+     "raw": "inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is true."
+    }
+   ],
+   "n_results": 4
+  },
+  {
+   "name": "07_broken_kem",
+   "description": "Pinned; X-Wing fully broken (attacker recovers ss from ct), no graph",
+   "seconds": 1.9,
+   "results": [
+    {
+     "query": "secrecy of Alice session key (attacker(secA))",
+     "verdict": "FALSE (attack found)",
+     "raw": "not attacker(secA[]) is false."
+    },
+    {
+     "query": "secrecy of Bob session key (attacker(secB))",
+     "verdict": "FALSE (attack found)",
+     "raw": "not attacker(secB[]) is false."
+    },
+    {
+     "query": "injective agreement: Alice accepts Bob => Bob ran with Alice (same transcript and ss)",
+     "verdict": "PROVEN (true)",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is true."
+    },
+    {
+     "query": "injective agreement: Bob accepts Alice => Alice ran with Bob (same transcript and ss)",
+     "verdict": "PROVEN (true)",
+     "raw": "inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is true."
+    }
+   ],
+   "n_results": 4
+  },
+  {
+   "name": "08_broken_kem_graph",
+   "description": "Pinned; X-Wing fully broken, session key also keyed by the private per-pair graph secret",
+   "seconds": 1.9,
+   "results": [
+    {
+     "query": "secrecy of Alice session key (attacker(secA))",
+     "verdict": "PROVEN (true)",
+     "raw": "not attacker(secA[]) is true."
+    },
+    {
+     "query": "secrecy of Bob session key (attacker(secB))",
+     "verdict": "PROVEN (true)",
+     "raw": "not attacker(secB[]) is true."
+    },
+    {
+     "query": "injective agreement: Alice accepts Bob => Bob ran with Alice (same transcript and ss)",
+     "verdict": "PROVEN (true)",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is true."
+    },
+    {
+     "query": "injective agreement: Bob accepts Alice => Alice ran with Bob (same transcript and ss)",
+     "verdict": "PROVEN (true)",
+     "raw": "inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is true."
+    }
+   ],
+   "n_results": 4
+  },
+  {
+   "name": "09_broken_all_graph",
+   "description": "X-Wing broken AND all identity keys leaked, private graph secret intact",
+   "seconds": 0.5,
+   "results": [
+    {
+     "query": "secrecy of Alice session key (attacker(secA))",
+     "verdict": "PROVEN (true)",
+     "raw": "not attacker(secA[]) is true."
+    },
+    {
+     "query": "secrecy of Bob session key (attacker(secB))",
+     "verdict": "PROVEN (true)",
+     "raw": "not attacker(secB[]) is true."
+    },
+    {
+     "query": "injective agreement: Alice accepts Bob => Bob ran with Alice (same transcript and ss)",
+     "verdict": "FALSE (attack found)",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is false."
+    },
+    {
+     "query": "injective agreement: Bob accepts Alice => Alice ran with Bob (same transcript and ss)",
+     "verdict": "(even event(AcceptA(a,b,t,k)) ==> event(RunB(a,b,t,k)) is false.)",
+     "raw": "(even event(AcceptA(a,b,t,k)) ==> event(RunB(a,b,t,k)) is false.)"
+    }
+   ],
+   "n_results": 6
+  }
+ ]
+}

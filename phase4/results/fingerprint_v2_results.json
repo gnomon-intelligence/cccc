@@ -1,0 +1,153 @@
+{
+ "ciede2000_selftest_sharma2005": [
+  [
+   2.0425,
+   2.0425
+  ],
+  [
+   2.3669,
+   2.3669
+  ],
+  [
+   27.1492,
+   27.1492
+  ],
+  [
+   0.9082,
+   0.9082
+  ]
+ ],
+ "codebook": {
+  "srgb": [
+   [
+    150,
+    135,
+    135
+   ],
+   [
+    180,
+    30,
+    60
+   ],
+   [
+    255,
+    120,
+    15
+   ],
+   [
+    135,
+    75,
+    0
+   ],
+   [
+    255,
+    195,
+    0
+   ],
+   [
+    255,
+    240,
+    210
+   ],
+   [
+    150,
+    135,
+    0
+   ],
+   [
+    120,
+    255,
+    0
+   ],
+   [
+    0,
+    105,
+    60
+   ],
+   [
+    120,
+    180,
+    150
+   ],
+   [
+    0,
+    210,
+    255
+   ],
+   [
+    0,
+    120,
+    195
+   ],
+   [
+    150,
+    120,
+    255
+   ],
+   [
+    105,
+    0,
+    255
+   ],
+   [
+    255,
+    195,
+    255
+   ],
+   [
+    255,
+    0,
+    195
+   ]
+  ],
+  "min_ciede2000_normal_vision": 22.52,
+  "min_ciede2000_simulated_cvd": {
+   "protan": 1.87,
+   "deutan": 2.64,
+   "tritan": 7.91
+  },
+  "note": "colour-vision-deficient viewers should compare the hex glyphs; colours alone are not CVD-safe"
+ },
+ "palette_comparison_2000_random_fingerprints": {
+  "phase3_false_colour": {
+   "share_of_swatches_green_hue_75_165deg": 0.484,
+   "hue_sextants_R_Y_G_C_B_M": [
+    6786,
+    10502,
+    7712,
+    3426,
+    1508,
+    1872
+   ],
+   "median_within_image_min_ciede2000": 0.67,
+   "mitm_pairs_mean_swatches_differing_ciede2000_ge_20": 10.82,
+   "mitm_pairs_mean_swatches_differing_rgb_ge_90 (phase-3 metric)": 13.54,
+   "mitm_pairs_min_rgb_ge_90": 6
+  },
+  "phase4_codebook": {
+   "share_of_swatches_green_hue_75_165deg": 0.186,
+   "hue_sextants_R_Y_G_C_B_M": [
+    10034,
+    2015,
+    3948,
+    3998,
+    4010,
+    5970
+   ],
+   "within_image_min_ciede2000_between_distinct_swatches (guaranteed >= codebook min)": 22.52,
+   "mitm_pairs_mean_swatches_differing": 14.98,
+   "mitm_pairs_min_swatches_differing": 10,
+   "expected_differing": 15.0,
+   "P_all_16_identical": "2^-64"
+  }
+ },
+ "images": {
+  "mitm_swatches_differing_in_rendered_example": 16,
+  "files": [
+   "phase4/results/fingerprint_v2_bob_honest.png",
+   "phase4/results/fingerprint_v2_MITM_real_bob.png",
+   "phase4/results/fingerprint_v2_MITM_what_alice_received.png",
+   "phase4/results/fingerprint_v2_MITM_comparison.png"
+  ]
+ }
+}

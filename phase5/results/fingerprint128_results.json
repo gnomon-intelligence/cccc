@@ -1,0 +1,66 @@
+{
+ "options": {
+  "K=16": {
+   "swatches_for_128_bits": 32,
+   "bits": 128.0,
+   "min_ciede2000_normal": 22.52,
+   "min_ciede2000_cvd": {
+    "protan": 1.87,
+    "deutan": 2.64,
+    "tritan": 7.91
+   },
+   "glyph": "hex 0-F"
+  },
+  "K=32": {
+   "swatches_for_128_bits": 26,
+   "bits": 130.0,
+   "min_ciede2000_normal": 16.38,
+   "min_ciede2000_cvd": {
+    "protan": 1.56,
+    "deutan": 0.94,
+    "tritan": 5.53
+   },
+   "glyph": "would need 32 distinct glyphs (not hex)"
+  },
+  "K=64": {
+   "swatches_for_128_bits": 22,
+   "bits": 132.0,
+   "min_ciede2000_normal": 12.23,
+   "min_ciede2000_cvd": {
+    "protan": 1.56,
+    "deutan": 0.44,
+    "tritan": 1.37
+   },
+   "glyph": "would need 64 distinct glyphs (not hex)"
+  }
+ },
+ "chosen": {
+  "design": "32 swatches x 16-colour phase-4 codebook + hex glyph (4 rows of 8; glyph rows = 32 hex chars)",
+  "bits": 128,
+  "min_ciede2000_between_codebook_colours": 22.52,
+  "min_ciede2000_cvd": {
+   "protan": 1.87,
+   "deutan": 2.64,
+   "tritan": 7.91
+  },
+  "green_share_hsv_75_165": 0.188,
+  "mitm_pairs": 2000,
+  "mitm_swatches_changed_mean": 29.99,
+  "mitm_swatches_changed_min": 24,
+  "expected_mean": 30.0,
+  "P_fingerprint_collision_random": "2^-128",
+  "random_pairs_with_an_identical_row": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "second_preimage_work_if_human_checks_only_first_k_rows": {
+   "1 row(s)": "2^32",
+   "2 row(s)": "2^64",
+   "3 row(s)": "2^96",
+   "4 row(s)": "2^128"
+  }
+ },
+ "rendered_example_swatches_differing": 32
+}

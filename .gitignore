@@ -1,0 +1,13 @@
+# never commit secrets or keys
+secrets/
+*.key
+*.pem
+*.graphkey
+.env
+.env.*
+# local logs and environments
+/results/
+venv/
+.venv/
+__pycache__/
+*.pyc

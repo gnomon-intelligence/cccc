@@ -1,0 +1,334 @@
+{
+ "method": "dudect-style two-class Welch t-test (fixed vs random secret, or first- vs last-byte mismatch for comparisons), percentile cropping (none, p50, p75, p90, p99), threshold |t| > 4.5, flagged targets re-measured",
+ "environment": {
+  "python": "3.13.5",
+  "machine": "x86_64",
+  "cpu_count": 8,
+  "note": "single shared cloud VM; timings are noisy and machine-specific"
+ },
+ "targets": [
+  {
+   "name": "key-confirmation MAC check: hmac.compare_digest, received tag wrong in its first vs its last byte",
+   "what_differs": "position of the first mismatch with the secret expected tag (prefix leak)",
+   "gate": true,
+   "runs": [
+    {
+     "samples_fixed": 100191,
+     "samples_random": 99809,
+     "batch": 20,
+     "median_ns_per_call_fixed": 59.3,
+     "median_ns_per_call_random": 59.3,
+     "t": {
+      "all": 0.84,
+      "p50": 0.07,
+      "p75": 0.63,
+      "p90": -1.14,
+      "p99": -0.34
+     },
+     "max_abs_t": 1.14
+    }
+   ],
+   "verdict": "no difference detected"
+  },
+  {
+   "name": "commitment opening: hmac.compare_digest(H(commit, rA), cA), fixed vs random rA, both rejected",
+   "what_differs": "opening value rA; both classes are rejected, because accept versus reject is a public outcome (a version that compared an accepted with a rejected opening was flagged)",
+   "gate": true,
+   "runs": [
+    {
+     "samples_fixed": 49944,
+     "samples_random": 50056,
+     "batch": 5,
+     "median_ns_per_call_fixed": 1403.8,
+     "median_ns_per_call_random": 1403.8,
+     "t": {
+      "all": -0.83,
+      "p50": -2.14,
+      "p75": -1.71,
+      "p90": -1.09,
+      "p99": -1.03
+     },
+     "max_abs_t": 2.14
+    }
+   ],
+   "verdict": "no difference detected"
+  },
+  {
+   "name": "graph-keyed confirmation keys _conf_keys(ss, th2, G), fixed vs random G",
+   "what_differs": "graph secret G",
+   "gate": true,
+   "runs": [
+    {
+     "samples_fixed": 20021,
+     "samples_random": 19979,
+     "batch": 2,
+     "median_ns_per_call_fixed": 9803.0,
+     "median_ns_per_call_random": 9805.5,
+     "t": {
+      "all": -0.93,
+      "p50": -1.44,
+      "p75": -2.61,
+      "p90": -2.36,
+      "p99": -1.01
+     },
+     "max_abs_t": 2.61
+    }
+   ],
+   "verdict": "no difference detected"
+  },
+  {
+   "name": "graph-secret mixing into the session key HKDF(S0 || g_mix), fixed vs random G",
+   "what_differs": "graph secret G",
+   "gate": true,
+   "runs": [
+    {
+     "samples_fixed": 19965,
+     "samples_random": 20035,
+     "batch": 2,
+     "median_ns_per_call_fixed": 9826.5,
+     "median_ns_per_call_random": 9828.0,
+     "t": {
+      "all": 0.65,
+      "p50": 0.91,
+      "p75": 0.26,
+      "p90": -0.75,
+      "p99": -0.67
+     },
+     "max_abs_t": 0.91
+    }
+   ],
+   "verdict": "no difference detected"
+  },
+  {
+   "name": "graph walk, fixed vs random edge key, fresh per-session walk key in both classes",
+   "what_differs": "long-term graph edge key (per-session walk key random in both classes)",
+   "gate": true,
+   "runs": [
+    {
+     "samples_fixed": 4038,
+     "samples_random": 3962,
+     "batch": 1,
+     "median_ns_per_call_fixed": 396185.0,
+     "median_ns_per_call_random": 396410.5,
+     "t": {
+      "all": -0.34,
+      "p50": -2.88,
+      "p75": -2.64,
+      "p90": -2.48,
+      "p99": -2.25
+     },
+     "max_abs_t": 2.88
+    }
+   ],
+   "verdict": "no difference detected"
+  },
+  {
+   "name": "graph walk with the earlier early-exit loop, fixed vs random edge key, fresh walk key (informational; not shipped)",
+   "what_differs": "long-term graph edge key (per-session walk key random in both classes)",
+   "gate": false,
+   "runs": [
+    {
+     "samples_fixed": 4025,
+     "samples_random": 3975,
+     "batch": 1,
+     "median_ns_per_call_fixed": 212440.0,
+     "median_ns_per_call_random": 212721.0,
+     "t": {
+      "all": -0.6,
+      "p50": -1.8,
+      "p75": -2.93,
+      "p90": -4.18,
+      "p99": -3.31
+     },
+     "max_abs_t": 4.18
+    }
+   ],
+   "verdict": "no difference detected"
+  },
+  {
+   "name": "graph walk, fixed vs random edge key AND walk key (informational)",
+   "what_differs": "edge key and per-session walk key both fixed vs both random",
+   "gate": false,
+   "runs": [
+    {
+     "samples_fixed": 3025,
+     "samples_random": 2975,
+     "batch": 1,
+     "median_ns_per_call_fixed": 393077.0,
+     "median_ns_per_call_random": 398314.0,
+     "t": {
+      "all": -10.11,
+      "p50": -41.17,
+      "p75": -46.49,
+      "p90": -38.9,
+      "p99": -35.33
+     },
+     "max_abs_t": 46.49
+    },
+    {
+     "samples_fixed": 2985,
+     "samples_random": 3015,
+     "batch": 1,
+     "median_ns_per_call_fixed": 392154.0,
+     "median_ns_per_call_random": 397094.0,
+     "t": {
+      "all": -11.22,
+      "p50": -37.88,
+      "p75": -42.44,
+      "p90": -35.67,
+      "p99": -32.08
+     },
+     "max_abs_t": 42.44
+    }
+   ],
+   "verdict": "timing difference detected (|t| > 4.5 on both runs)"
+  },
+  {
+   "name": "graph walk with the earlier early-exit loop, as the line above (informational; not shipped)",
+   "what_differs": "edge key and per-session walk key both fixed vs both random",
+   "gate": false,
+   "runs": [
+    {
+     "samples_fixed": 3032,
+     "samples_random": 2968,
+     "batch": 1,
+     "median_ns_per_call_fixed": 214998.5,
+     "median_ns_per_call_random": 215041.5,
+     "t": {
+      "all": -0.37,
+      "p50": 8.88,
+      "p75": 5.9,
+      "p90": 0.28,
+      "p99": -0.41
+     },
+     "max_abs_t": 8.88
+    },
+    {
+     "samples_fixed": 2964,
+     "samples_random": 3036,
+     "batch": 1,
+     "median_ns_per_call_fixed": 212966.5,
+     "median_ns_per_call_random": 213133.0,
+     "t": {
+      "all": -1.5,
+      "p50": 11.08,
+      "p75": 6.89,
+      "p90": -0.07,
+      "p99": -1.23
+     },
+     "max_abs_t": 11.08
+    }
+   ],
+   "verdict": "timing difference detected (|t| > 4.5 on both runs)"
+  },
+  {
+   "name": "pinned-identity check: hmac.compare_digest, 1,984-byte key wrong in its first vs last byte (public value; informational)",
+   "what_differs": "position of the first mismatch with the pinned public key",
+   "gate": false,
+   "runs": [
+    {
+     "samples_fixed": 50110,
+     "samples_random": 49890,
+     "batch": 20,
+     "median_ns_per_call_fixed": 1401.65,
+     "median_ns_per_call_random": 1401.65,
+     "t": {
+      "all": 0.01,
+      "p50": 0.92,
+      "p75": 1.2,
+      "p90": 0.41,
+      "p99": 0.27
+     },
+     "max_abs_t": 1.2
+    }
+   ],
+   "verdict": "no difference detected"
+  },
+  {
+   "name": "fingerprint symbols from the identity key bundle, fixed vs random (public value; informational)",
+   "what_differs": "identity key bundle (public)",
+   "gate": false,
+   "runs": [
+    {
+     "samples_fixed": 49849,
+     "samples_random": 50151,
+     "batch": 5,
+     "median_ns_per_call_fixed": 4384.0,
+     "median_ns_per_call_random": 4383.6,
+     "t": {
+      "all": 1.21,
+      "p50": 6.57,
+      "p75": 5.66,
+      "p90": 4.9,
+      "p99": 1.33
+     },
+     "max_abs_t": 6.57
+    },
+    {
+     "samples_fixed": 49875,
+     "samples_random": 50125,
+     "batch": 5,
+     "median_ns_per_call_fixed": 4359.6,
+     "median_ns_per_call_random": 4359.4,
+     "t": {
+      "all": 0.37,
+      "p50": 2.39,
+      "p75": 1.59,
+      "p90": 2.41,
+      "p99": -0.15
+     },
+     "max_abs_t": 2.41
+    }
+   ],
+   "verdict": "no difference detected"
+  }
+ ],
+ "controls": [
+  {
+   "name": "positive control: bytes == on 4,096-byte buffers, wrong in the first vs last byte",
+   "what_differs": "must be flagged",
+   "gate": null,
+   "runs": [
+    {
+     "samples_fixed": 49826,
+     "samples_random": 50174,
+     "batch": 20,
+     "median_ns_per_call_fixed": 36.2,
+     "median_ns_per_call_random": 76.75,
+     "t": {
+      "all": -605.73,
+      "p50": -2226.31,
+      "p75": -2914.03,
+      "p90": -2934.99,
+      "p99": -1511.29
+     },
+     "max_abs_t": 2934.99
+    }
+   ],
+   "verdict": "flagged"
+  },
+  {
+   "name": "negative control: hmac.compare_digest with the same input in both classes",
+   "what_differs": "must not be flagged",
+   "gate": null,
+   "runs": [
+    {
+     "samples_fixed": 49946,
+     "samples_random": 50054,
+     "batch": 20,
+     "median_ns_per_call_fixed": 59.6,
+     "median_ns_per_call_random": 59.65,
+     "t": {
+      "all": 0.04,
+      "p50": -1.08,
+      "p75": -0.88,
+      "p90": -1.29,
+      "p99": -1.15
+     },
+     "max_abs_t": 1.29
+    }
+   ],
+   "verdict": "not flagged"
+  }
+ ]
+}

@@ -1,0 +1,782 @@
+{
+ "tool": "Proverif 2.05. Cryptographic protocol verifier, by Bruno Blanchet, Vincent Cheval, and Marc Sylvestre",
+ "variants": [
+  {
+   "name": "01_pinned_nograph",
+   "description": "Pinned identities, no graph secret (phase-4 baseline)",
+   "seconds": 4.0,
+   "results": [
+    {
+     "query": "secrecy (Alice side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secA[]) is true."
+    },
+    {
+     "query": "secrecy (Bob side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secB[]) is true."
+    },
+    {
+     "query": "inj-agreement Alice accepts => Bob ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is true."
+    },
+    {
+     "query": "inj-agreement Bob accepts => Alice ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is true."
+    },
+    {
+     "query": "sanity: Alice can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptA(a,b,t,k)) is false."
+    },
+    {
+     "query": "sanity: Bob can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptB(a,b,t,k)) is false."
+    }
+   ]
+  },
+  {
+   "name": "02_pinned_graph",
+   "description": "Pinned identities, graph secret mixed into the KDF and the key confirmation (implemented CCC/5.1 design)",
+   "seconds": 8.1,
+   "results": [
+    {
+     "query": "secrecy (Alice side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secA[]) is true."
+    },
+    {
+     "query": "secrecy (Bob side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secB[]) is true."
+    },
+    {
+     "query": "inj-agreement Alice accepts => Bob ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is true."
+    },
+    {
+     "query": "inj-agreement Bob accepts => Alice ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is true."
+    },
+    {
+     "query": "sanity: Alice can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptA(a,b,t,k)) is false."
+    },
+    {
+     "query": "sanity: Bob can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptB(a,b,t,k)) is false."
+    }
+   ]
+  },
+  {
+   "name": "03_unpinned_graph",
+   "description": "No pinning, graph secret shared by Alice and Bob",
+   "seconds": 8.7,
+   "results": [
+    {
+     "query": "secrecy (Alice side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secA[]) is true."
+    },
+    {
+     "query": "secrecy (Bob side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secB[]) is true."
+    },
+    {
+     "query": "inj-agreement Alice accepts => Bob ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is true."
+    },
+    {
+     "query": "inj-agreement Bob accepts => Alice ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is true."
+    },
+    {
+     "query": "sanity: Alice can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptA(a,b,t,k)) is false."
+    },
+    {
+     "query": "sanity: Bob can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptB(a,b,t,k)) is false."
+    }
+   ]
+  },
+  {
+   "name": "04_unpinned_nograph",
+   "description": "No pinning, no graph secret",
+   "seconds": 5.2,
+   "results": [
+    {
+     "query": "secrecy (Alice side)",
+     "verdict": "CANNOT BE PROVED",
+     "raw": "not attacker(secA[]) cannot be proved."
+    },
+    {
+     "query": "secrecy (Bob side)",
+     "verdict": "FALSE (attack)",
+     "raw": "not attacker(secB[]) is false."
+    },
+    {
+     "query": "inj-agreement Alice accepts => Bob ran",
+     "verdict": "FALSE (attack)",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is false."
+    },
+    {
+     "query": "inj-agreement Bob accepts => Alice ran",
+     "verdict": "FALSE (attack)",
+     "raw": "inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is false."
+    },
+    {
+     "query": "sanity: Alice can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptA(a,b,t,k)) is false."
+    },
+    {
+     "query": "sanity: Bob can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptB(a,b,t,k)) is false."
+    }
+   ]
+  },
+  {
+   "name": "05_leak_ed25519_graph",
+   "description": "Both Ed25519 keys leaked (graph on)",
+   "seconds": 3.1,
+   "results": [
+    {
+     "query": "secrecy (Alice side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secA[]) is true."
+    },
+    {
+     "query": "secrecy (Bob side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secB[]) is true."
+    },
+    {
+     "query": "inj-agreement Alice accepts => Bob ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is true."
+    },
+    {
+     "query": "inj-agreement Bob accepts => Alice ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is true."
+    },
+    {
+     "query": "sanity: Alice can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptA(a,b,t,k)) is false."
+    },
+    {
+     "query": "sanity: Bob can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptB(a,b,t,k)) is false."
+    }
+   ]
+  },
+  {
+   "name": "06_leak_mldsa_graph",
+   "description": "Both ML-DSA-65 keys leaked (graph on)",
+   "seconds": 3.3,
+   "results": [
+    {
+     "query": "secrecy (Alice side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secA[]) is true."
+    },
+    {
+     "query": "secrecy (Bob side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secB[]) is true."
+    },
+    {
+     "query": "inj-agreement Alice accepts => Bob ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is true."
+    },
+    {
+     "query": "inj-agreement Bob accepts => Alice ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is true."
+    },
+    {
+     "query": "sanity: Alice can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptA(a,b,t,k)) is false."
+    },
+    {
+     "query": "sanity: Bob can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptB(a,b,t,k)) is false."
+    }
+   ]
+  },
+  {
+   "name": "07_leak_all_sigs_graph",
+   "description": "All signature keys of both parties leaked, graph secret intact",
+   "seconds": 1.6,
+   "results": [
+    {
+     "query": "secrecy (Alice side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secA[]) is true."
+    },
+    {
+     "query": "secrecy (Bob side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secB[]) is true."
+    },
+    {
+     "query": "inj-agreement Alice accepts => Bob ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is true."
+    },
+    {
+     "query": "inj-agreement Bob accepts => Alice ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is true."
+    },
+    {
+     "query": "sanity: Alice can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptA(a,b,t,k)) is false."
+    },
+    {
+     "query": "sanity: Bob can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptB(a,b,t,k)) is false."
+    }
+   ]
+  },
+  {
+   "name": "08_leak_all_sigs_nograph",
+   "description": "All signature keys leaked, no graph",
+   "seconds": 1.5,
+   "results": [
+    {
+     "query": "secrecy (Alice side)",
+     "verdict": "FALSE (attack)",
+     "raw": "not attacker(secA[]) is false."
+    },
+    {
+     "query": "secrecy (Bob side)",
+     "verdict": "FALSE (attack)",
+     "raw": "not attacker(secB[]) is false."
+    },
+    {
+     "query": "inj-agreement Alice accepts => Bob ran",
+     "verdict": "FALSE (attack)",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is false."
+    },
+    {
+     "query": "inj-agreement Bob accepts => Alice ran",
+     "verdict": "FALSE (attack)",
+     "raw": "inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is false."
+    },
+    {
+     "query": "sanity: Alice can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptA(a,b,t,k)) is false."
+    },
+    {
+     "query": "sanity: Bob can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptB(a,b,t,k)) is false."
+    }
+   ]
+  },
+  {
+   "name": "09_forward_secrecy",
+   "description": "All long-term keys AND the graph secret leaked after the sessions (phase 1)",
+   "seconds": 11.3,
+   "results": [
+    {
+     "query": "secrecy (Alice side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker_p1(secA[]) is true."
+    },
+    {
+     "query": "secrecy (Bob side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker_p1(secB[]) is true."
+    },
+    {
+     "query": "inj-agreement Alice accepts => Bob ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is true."
+    },
+    {
+     "query": "inj-agreement Bob accepts => Alice ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is true."
+    },
+    {
+     "query": "sanity: Alice can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptA(a,b,t,k)) is false."
+    },
+    {
+     "query": "sanity: Bob can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptB(a,b,t,k)) is false."
+    }
+   ]
+  },
+  {
+   "name": "10_kem_broken_graph_intact",
+   "description": "X-Wing fully broken, graph secret uncompromised",
+   "seconds": 8.0,
+   "results": [
+    {
+     "query": "secrecy (Alice side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secA[]) is true."
+    },
+    {
+     "query": "secrecy (Bob side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secB[]) is true."
+    },
+    {
+     "query": "inj-agreement Alice accepts => Bob ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is true."
+    },
+    {
+     "query": "inj-agreement Bob accepts => Alice ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is true."
+    },
+    {
+     "query": "sanity: Alice can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptA(a,b,t,k)) is false."
+    },
+    {
+     "query": "sanity: Bob can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptB(a,b,t,k)) is false."
+    }
+   ]
+  },
+  {
+   "name": "11_kem_broken_graph_intact_paths_leaked",
+   "description": "X-Wing broken, graph secret intact, every session path published",
+   "seconds": 9.7,
+   "results": [
+    {
+     "query": "secrecy (Alice side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secA[]) is true."
+    },
+    {
+     "query": "secrecy (Bob side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secB[]) is true."
+    },
+    {
+     "query": "inj-agreement Alice accepts => Bob ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is true."
+    },
+    {
+     "query": "inj-agreement Bob accepts => Alice ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is true."
+    },
+    {
+     "query": "sanity: Alice can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptA(a,b,t,k)) is false."
+    },
+    {
+     "query": "sanity: Bob can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptB(a,b,t,k)) is false."
+    }
+   ]
+  },
+  {
+   "name": "12_kem_broken_graph_leaked",
+   "description": "X-Wing broken AND graph secret leaked",
+   "seconds": 5.8,
+   "results": [
+    {
+     "query": "secrecy (Alice side)",
+     "verdict": "FALSE (attack)",
+     "raw": "not attacker(secA[]) is false."
+    },
+    {
+     "query": "secrecy (Bob side)",
+     "verdict": "FALSE (attack)",
+     "raw": "not attacker(secB[]) is false."
+    },
+    {
+     "query": "inj-agreement Alice accepts => Bob ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is true."
+    },
+    {
+     "query": "inj-agreement Bob accepts => Alice ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is true."
+    },
+    {
+     "query": "sanity: Alice can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptA(a,b,t,k)) is false."
+    },
+    {
+     "query": "sanity: Bob can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptB(a,b,t,k)) is false."
+    }
+   ]
+  },
+  {
+   "name": "13_graph_leaked_kem_intact",
+   "description": "Graph secret leaked, X-Wing intact",
+   "seconds": 9.3,
+   "results": [
+    {
+     "query": "secrecy (Alice side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secA[]) is true."
+    },
+    {
+     "query": "secrecy (Bob side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secB[]) is true."
+    },
+    {
+     "query": "inj-agreement Alice accepts => Bob ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is true."
+    },
+    {
+     "query": "inj-agreement Bob accepts => Alice ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is true."
+    },
+    {
+     "query": "sanity: Alice can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptA(a,b,t,k)) is false."
+    },
+    {
+     "query": "sanity: Bob can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptB(a,b,t,k)) is false."
+    }
+   ]
+  },
+  {
+   "name": "14_kem_broken_all_ids_leaked_graph_intact",
+   "description": "X-Wing broken AND all identity keys leaked, graph secret intact",
+   "seconds": 1.7,
+   "results": [
+    {
+     "query": "secrecy (Alice side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secA[]) is true."
+    },
+    {
+     "query": "secrecy (Bob side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secB[]) is true."
+    },
+    {
+     "query": "inj-agreement Alice accepts => Bob ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is true."
+    },
+    {
+     "query": "inj-agreement Bob accepts => Alice ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is true."
+    },
+    {
+     "query": "sanity: Alice can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptA(a,b,t,k)) is false."
+    },
+    {
+     "query": "sanity: Bob can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptB(a,b,t,k)) is false."
+    }
+   ]
+  },
+  {
+   "name": "15_kem_broken_nograph",
+   "description": "X-Wing broken, no graph secret",
+   "seconds": 2.5,
+   "results": [
+    {
+     "query": "secrecy (Alice side)",
+     "verdict": "FALSE (attack)",
+     "raw": "not attacker(secA[]) is false."
+    },
+    {
+     "query": "secrecy (Bob side)",
+     "verdict": "FALSE (attack)",
+     "raw": "not attacker(secB[]) is false."
+    },
+    {
+     "query": "inj-agreement Alice accepts => Bob ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is true."
+    },
+    {
+     "query": "inj-agreement Bob accepts => Alice ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is true."
+    },
+    {
+     "query": "sanity: Alice can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptA(a,b,t,k)) is false."
+    },
+    {
+     "query": "sanity: Bob can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptB(a,b,t,k)) is false."
+    }
+   ]
+  },
+  {
+   "name": "16_kci_alice_keys_leaked_nograph",
+   "description": "KCI: only Alice's identity keys leaked, no graph",
+   "seconds": 2.2,
+   "results": [
+    {
+     "query": "secrecy (Alice side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secA[]) is true."
+    },
+    {
+     "query": "secrecy (Bob side)",
+     "verdict": "FALSE (attack)",
+     "raw": "not attacker(secB[]) is false."
+    },
+    {
+     "query": "inj-agreement Alice accepts => Bob ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is true."
+    },
+    {
+     "query": "inj-agreement Bob accepts => Alice ran",
+     "verdict": "FALSE (attack)",
+     "raw": "inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is false."
+    },
+    {
+     "query": "sanity: Alice can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptA(a,b,t,k)) is false."
+    },
+    {
+     "query": "sanity: Bob can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptB(a,b,t,k)) is false."
+    }
+   ]
+  },
+  {
+   "name": "17_kem_broken_unpinned_graph_intact",
+   "description": "X-Wing broken, no pinning, graph secret intact",
+   "seconds": 8.8,
+   "results": [
+    {
+     "query": "secrecy (Alice side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secA[]) is true."
+    },
+    {
+     "query": "secrecy (Bob side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secB[]) is true."
+    },
+    {
+     "query": "inj-agreement Alice accepts => Bob ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is true."
+    },
+    {
+     "query": "inj-agreement Bob accepts => Alice ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is true."
+    },
+    {
+     "query": "sanity: Alice can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptA(a,b,t,k)) is false."
+    },
+    {
+     "query": "sanity: Bob can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptB(a,b,t,k)) is false."
+    }
+   ]
+  },
+  {
+   "name": "18_kem_broken_unpinned_all_sigs_leaked_graph_intact",
+   "description": "X-Wing broken, no pinning, all signature keys leaked, graph secret intact",
+   "seconds": 1.6,
+   "results": [
+    {
+     "query": "secrecy (Alice side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secA[]) is true."
+    },
+    {
+     "query": "secrecy (Bob side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secB[]) is true."
+    },
+    {
+     "query": "inj-agreement Alice accepts => Bob ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is true."
+    },
+    {
+     "query": "inj-agreement Bob accepts => Alice ran",
+     "verdict": "PROVEN",
+     "raw": "inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is true."
+    },
+    {
+     "query": "sanity: Alice can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptA(a,b,t,k)) is false."
+    },
+    {
+     "query": "sanity: Bob can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptB(a,b,t,k)) is false."
+    }
+   ]
+  },
+  {
+   "name": "19_ccc5_unpinned_graph",
+   "description": "Comparison: variant 03 with the CCC/5 key confirmation (graph secret not in the MAC keys)",
+   "seconds": 8.9,
+   "results": [
+    {
+     "query": "secrecy (Alice side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secA[]) is true."
+    },
+    {
+     "query": "secrecy (Bob side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secB[]) is true."
+    },
+    {
+     "query": "inj-agreement Alice accepts => Bob ran",
+     "verdict": "FALSE (attack)",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is false."
+    },
+    {
+     "query": "inj-agreement Bob accepts => Alice ran",
+     "verdict": "FALSE (attack)",
+     "raw": "inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is false."
+    },
+    {
+     "query": "sanity: Alice can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptA(a,b,t,k)) is false."
+    },
+    {
+     "query": "sanity: Bob can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptB(a,b,t,k)) is false."
+    }
+   ]
+  },
+  {
+   "name": "20_ccc5_leak_all_sigs_graph",
+   "description": "Comparison: variant 07 with the CCC/5 key confirmation",
+   "seconds": 1.5,
+   "results": [
+    {
+     "query": "secrecy (Alice side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secA[]) is true."
+    },
+    {
+     "query": "secrecy (Bob side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secB[]) is true."
+    },
+    {
+     "query": "inj-agreement Alice accepts => Bob ran",
+     "verdict": "FALSE (attack)",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is false."
+    },
+    {
+     "query": "inj-agreement Bob accepts => Alice ran",
+     "verdict": "FALSE (attack)",
+     "raw": "inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is false."
+    },
+    {
+     "query": "sanity: Alice can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptA(a,b,t,k)) is false."
+    },
+    {
+     "query": "sanity: Bob can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptB(a,b,t,k)) is false."
+    }
+   ]
+  },
+  {
+   "name": "21_ccc5_kem_broken_all_ids_leaked_graph",
+   "description": "Comparison: variant 14 with the CCC/5 key confirmation",
+   "seconds": 0.7,
+   "results": [
+    {
+     "query": "secrecy (Alice side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secA[]) is true."
+    },
+    {
+     "query": "secrecy (Bob side)",
+     "verdict": "PROVEN",
+     "raw": "not attacker(secB[]) is true."
+    },
+    {
+     "query": "inj-agreement Alice accepts => Bob ran",
+     "verdict": "FALSE (attack)",
+     "raw": "inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is false."
+    },
+    {
+     "query": "inj-agreement Bob accepts => Alice ran",
+     "verdict": "FALSE (attack)",
+     "raw": "inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is false."
+    },
+    {
+     "query": "sanity: Alice can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptA(a,b,t,k)) is false."
+    },
+    {
+     "query": "sanity: Bob can accept (reachable)",
+     "verdict": "REACHABLE",
+     "raw": "not event(AcceptB(a,b,t,k)) is false."
+    }
+   ]
+  }
+ ]
+}

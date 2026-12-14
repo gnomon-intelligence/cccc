@@ -1,0 +1,23 @@
+{
+ "dimensions": 95,
+ "anchors": 96,
+ "exact_distances_max_abs_error": 0.0,
+ "exact_solve_seconds": 1.95,
+ "integer_rounded_distances_max_abs_error": 485.19,
+ "integer_rounded_error_in_units_of_0_255_scale": "recovers the point to within the stated error",
+ "recovered_exactly_after_rounding_to_integers": false,
+ "noise_tolerant_least_squares_integer_rounded_distances": {
+  "anchors_200": {
+   "max_abs_error": 12.73,
+   "point_recovered_after_rounding": false
+  },
+  "anchors_1000": {
+   "max_abs_error": 2.83,
+   "point_recovered_after_rounding": false
+  },
+  "anchors_5000": {
+   "max_abs_error": 1.14,
+   "point_recovered_after_rounding": false
+  }
+ }
+}

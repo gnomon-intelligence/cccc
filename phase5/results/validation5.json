@@ -1,0 +1,149 @@
+{
+ "environment": {
+  "python": "3.13.5",
+  "cryptography": "51.0.1",
+  "openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "acvp_source": "usnistgov/ACVP-Server tag v1.1.0.44 (c719d09ba78c58c8a2083f0967c23fafb2e088bc), gen-val/json-files/*/internalProjection.json",
+  "vector_sha256": {
+   "ML-DSA-keyGen-FIPS204.json": "d4f2771fcb883f8cb77503b6e10416b0e2d4f7c20f5cd4998fa387a3b8ac9c8c",
+   "ML-DSA-sigGen-FIPS204.json": "ba88872cab864233a00a440bd8702fc6592ab28c46f556d608c82e36a6b0d3b6",
+   "ML-DSA-sigVer-FIPS204.json": "4854f7925098fab1a5d934ad9d18c7173588257fded326749977630d5fe9173a",
+   "ML-KEM-encapDecap-FIPS203.json": "42d4cf0816c9998fd43259ffd28773944be096a94dff2140346fa3f6de75f055",
+   "ML-KEM-keyGen-FIPS203.json": "1708c2d54d17a53577cd56694c002ef7a6687baaf05d567a077fee770a56d713",
+   "wp_aes_gcm_test.json": "985e5ecc172e181eaf49e89508b9470dcf478002eb7e8559c707eb42dc97dfe7",
+   "wp_ed25519_test.json": "ea80ffebac085e21cb9d3e903e7fa2b448d96702da5b31f061d0b83b430b74b3",
+   "wp_hkdf_sha256_test.json": "bb2b462a38b251cb52a2aede706d6d4b62b26864f4e80c95497507ddb07c5f1e",
+   "wp_mldsa_65_verify_test.json": "1ca235f61928421a173a171780beb00264ae9155dc33c52a11e1766cc7979034",
+   "wp_mlkem_768_test.json": "c59c067ae794c343df575dd90f6f7458f51881b11a22d6e9d8677c8d9ee21e90",
+   "wp_x25519_test.json": "35c3f5231cf25cc640b524d403461deee9e49441d5d915a3a25b2c8ff5adbe7d",
+   "xwing-test-vectors.json": "409efe197550b22985b4a0419418a0c5f2c2b193426c55bd998399ec8d3e614d"
+  },
+  "kyber_py": "1.2.0",
+  "dilithium_py": "1.5.1"
+ },
+ "results": {
+  "ACVP ML-KEM-768 keyGen (ek from seed d||z)": {
+   "pass": 25
+  },
+  "ACVP ML-KEM-768 encapsulation": {
+   "skip": 25
+  },
+  "ACVP ML-KEM-768 decaps of encapsulation-AFT ciphertexts (expanded dk import)": {
+   "skip": 25
+  },
+  "ACVP ML-KEM-768 decapsulation VAL": {
+   "skip": 10
+  },
+  "ACVP ML-KEM-768 decapsulationKeyCheck": {
+   "skip": 10
+  },
+  "ACVP ML-KEM-768 encapsulationKeyCheck (modulus check on import)": {
+   "pass": 10
+  },
+  "ACVP ML-KEM-768 keyGen [kyber-py]": {
+   "pass": 25
+  },
+  "ACVP ML-KEM-768 encapsulation [kyber-py]": {
+   "pass": 25
+  },
+  "ACVP ML-KEM-768 decapsulation incl. implicit rejection [kyber-py]": {
+   "pass": 10
+  },
+  "ACVP ML-DSA-65 keyGen (pk from seed)": {
+   "pass": 25
+  },
+  "ACVP ML-DSA-65 sigVer external/pure (with context)": {
+   "pass": 15
+  },
+  "ACVP ML-DSA-65 sigVer external/preHash (HashML-DSA) via verify_mu": {
+   "pass": 15
+  },
+  "ACVP ML-DSA-65 sigVer internal (externalMu=True) via verify_mu": {
+   "pass": 15
+  },
+  "ACVP ML-DSA-65 sigVer internal (externalMu=False) via verify_mu": {
+   "pass": 15
+  },
+  "ACVP ML-DSA-65 sigGen": {
+   "skip": 120
+  },
+  "ACVP ML-DSA-65 sigGen expected signatures verify (primary)": {
+   "pass": 120
+  },
+  "ACVP ML-DSA-65 keyGen pk and sk [dilithium-py]": {
+   "pass": 25
+  },
+  "ACVP ML-DSA-65 sigGen deterministic, pure [dilithium-py]": {
+   "pass": 15
+  },
+  "ACVP ML-DSA-65 sigGen deterministic, preHash [dilithium-py]": {
+   "pass": 15
+  },
+  "ACVP ML-DSA-65 sigGen deterministic, internal externalMu [dilithium-py]": {
+   "pass": 15
+  },
+  "ACVP ML-DSA-65 sigGen deterministic, internal [dilithium-py]": {
+   "pass": 15
+  },
+  "ACVP ML-DSA-65 sigGen hedged, pure [dilithium-py]": {
+   "pass": 15
+  },
+  "ACVP ML-DSA-65 sigGen hedged, preHash [dilithium-py]": {
+   "pass": 15
+  },
+  "ACVP ML-DSA-65 sigGen hedged, internal externalMu [dilithium-py]": {
+   "pass": 15
+  },
+  "ACVP ML-DSA-65 sigGen hedged, internal [dilithium-py]": {
+   "pass": 15
+  },
+  "Wycheproof ML-KEM-768 [MLKEMTest]": {
+   "pass": 201
+  },
+  "Wycheproof ML-DSA-65 verify": {
+   "pass": 210
+  },
+  "Wycheproof X25519": {
+   "pass": 518
+  },
+  "Wycheproof Ed25519 verify": {
+   "pass": 210
+  },
+  "Wycheproof AES-256-GCM": {
+   "pass": 94,
+   "skip": 11
+  },
+  "Wycheproof HKDF-SHA256": {
+   "pass": 86
+  },
+  "RFC 7748 s6.1 X25519": {
+   "pass": 1
+  },
+  "RFC 8032 s7.1 Ed25519 TEST 1": {
+   "pass": 1
+  },
+  "RFC 5869 A.1 HKDF-SHA256": {
+   "pass": 1
+  }
+ },
+ "notes": {
+  "ACVP ML-KEM-768 encapsulation (skips)": [
+   "cryptography API cannot inject encapsulation randomness m (deterministic encaps not exposed)"
+  ],
+  "ACVP ML-KEM-768 decaps of encapsulation-AFT ciphertexts (expanded dk import) (skips)": [
+   "expanded dk import failed: ValueError"
+  ],
+  "ACVP ML-KEM-768 decapsulation VAL (skips)": [
+   "expanded dk import failed: ValueError"
+  ],
+  "ACVP ML-KEM-768 decapsulationKeyCheck (skips)": [
+   "cryptography imports ML-KEM private keys only in 64-byte seed form; expanded dk import unsupported"
+  ],
+  "ACVP ML-DSA-65 sigGen (skips)": [
+   "signing randomness rnd cannot be injected and expanded sk import not used; sigGen KATs not checkable via this API"
+  ],
+  "Wycheproof AES-256-GCM (skips)": [
+   "tag<128 bits, or IV outside 8..128 bytes (e.g. tcId 276, 257-byte IV): rejected by the AESGCM API by design; CCC uses 12-byte IVs"
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+Chromo-Conceptual Chain Cryptography (CCCC) research prototype
+Copyright 2026 Gnomon Intelligence LLC
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party material in phase4/vectors/ keeps its original license and is not covered by the copyright above:
+- ML-KEM-*-FIPS203.json, ML-DSA-*-FIPS204.json: NIST ACVP test vectors (usnistgov/ACVP-Server, tag v1.1.0.44,
+  gen-val/json-files/*/internalProjection.json).
+- wp_*.json: Project Wycheproof test vectors (C2SP/wycheproof, Apache License 2.0).
+- xwing-test-vectors.json, xwing_ref.py: from the X-Wing Internet-Draft, draft-connolly-cfrg-xwing-kem
+  (D. Connolly, P. Schwabe, B. Westerbaan); code components of IETF documents are under the Revised BSD License.

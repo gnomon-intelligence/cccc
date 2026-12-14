@@ -1,0 +1,100 @@
+{
+ "results": {
+  "ACVP ML-KEM-768 keyGen (ek from seed d||z)": {
+   "pass": 25
+  },
+  "ACVP ML-KEM-768 encapsulation": {
+   "skip": 25
+  },
+  "ACVP ML-KEM-768 decaps of encapsulation-AFT ciphertexts (expanded dk import)": {
+   "skip": 25
+  },
+  "ACVP ML-KEM-768 decapsulation VAL": {
+   "skip": 10
+  },
+  "ACVP ML-KEM-768 decapsulationKeyCheck": {
+   "skip": 10
+  },
+  "ACVP ML-KEM-768 encapsulationKeyCheck (modulus check on import)": {
+   "pass": 10
+  },
+  "ACVP ML-KEM-768 keyGen [kyber-py]": {
+   "pass": 25
+  },
+  "ACVP ML-KEM-768 encapsulation [kyber-py]": {
+   "pass": 25
+  },
+  "ACVP ML-KEM-768 decapsulation incl. implicit rejection [kyber-py]": {
+   "pass": 10
+  },
+  "ACVP ML-DSA-65 keyGen (pk from seed)": {
+   "pass": 25
+  },
+  "ACVP ML-DSA-65 sigVer external/pure (with context)": {
+   "pass": 15
+  },
+  "ACVP ML-DSA-65 sigVer external/preHash (HashML-DSA)": {
+   "skip": 15
+  },
+  "ACVP ML-DSA-65 sigVer internal (externalMu=True) via verify_mu": {
+   "pass": 15
+  },
+  "ACVP ML-DSA-65 sigVer internal (externalMu=False) via verify_mu": {
+   "pass": 15
+  },
+  "ACVP ML-DSA-65 sigGen": {
+   "skip": 120
+  },
+  "Wycheproof ML-KEM-768 [MLKEMTest]": {
+   "pass": 201
+  },
+  "Wycheproof ML-DSA-65 verify": {
+   "pass": 210
+  },
+  "Wycheproof X25519": {
+   "pass": 518
+  },
+  "Wycheproof Ed25519 verify": {
+   "pass": 210
+  },
+  "Wycheproof AES-256-GCM": {
+   "pass": 94,
+   "skip": 11
+  },
+  "Wycheproof HKDF-SHA256": {
+   "pass": 86
+  },
+  "RFC 7748 s6.1 X25519": {
+   "pass": 1
+  },
+  "RFC 8032 s7.1 Ed25519 TEST 1": {
+   "pass": 1
+  },
+  "RFC 5869 A.1 HKDF-SHA256": {
+   "pass": 1
+  }
+ },
+ "notes": {
+  "ACVP ML-KEM-768 encapsulation (skips)": [
+   "cryptography API cannot inject encapsulation randomness m (deterministic encaps not exposed)"
+  ],
+  "ACVP ML-KEM-768 decaps of encapsulation-AFT ciphertexts (expanded dk import) (skips)": [
+   "expanded dk import failed: ValueError"
+  ],
+  "ACVP ML-KEM-768 decapsulation VAL (skips)": [
+   "expanded dk import failed: ValueError"
+  ],
+  "ACVP ML-KEM-768 decapsulationKeyCheck (skips)": [
+   "cryptography imports ML-KEM private keys only in 64-byte seed form; expanded dk import unsupported"
+  ],
+  "ACVP ML-DSA-65 sigVer external/preHash (HashML-DSA) (skips)": [
+   "HashML-DSA not exposed by cryptography; CCC does not use it"
+  ],
+  "ACVP ML-DSA-65 sigGen (skips)": [
+   "signing randomness rnd cannot be injected and expanded sk import not used; sigGen KATs not checkable via this API"
+  ],
+  "Wycheproof AES-256-GCM (skips)": [
+   "tag<128 bits, or IV outside 8..128 bytes (e.g. tcId 276, 257-byte IV): rejected by the AESGCM API by design; CCC uses 12-byte IVs"
+  ]
+ }
+}

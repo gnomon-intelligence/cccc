@@ -1,0 +1,37 @@
+{
+ "environment": {
+  "python": "3.13.5",
+  "cryptography": "51.0.1",
+  "openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "kyber_py": "1.2.0",
+  "dilithium_py": "1.5.1"
+ },
+ "note": "differential cross-checks, not official known-answer tests of the primary library",
+ "suites": {
+  "ML-KEM-768: reference encapsulation (ACVP key, ACVP m) -> primary decapsulation agrees": {
+   "pass": 25,
+   "fail": 0
+  },
+  "ML-KEM-768: modified ciphertext -> identical implicit-rejection key (primary vs reference)": {
+   "pass": 25,
+   "fail": 0
+  },
+  "ML-KEM-768: primary encapsulation -> reference decapsulation (ACVP dk) agrees": {
+   "pass": 100,
+   "fail": 0
+  },
+  "ML-DSA-65: primary signature (ACVP key, hedged) verifies in the reference": {
+   "pass": 100,
+   "fail": 0
+  },
+  "ML-DSA-65: primary signature with one bit flipped is rejected by the reference": {
+   "pass": 100,
+   "fail": 0
+  },
+  "ML-DSA-65: reference signature verifies in the primary library": {
+   "pass": 25,
+   "fail": 0
+  }
+ },
+ "failures": []
+}

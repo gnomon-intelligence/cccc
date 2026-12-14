@@ -1,0 +1,769 @@
+Process 0 (that is, the initial process):
+{1}new skAM: bitstring;
+{2}new skAE: bitstring;
+{3}new skBM: bitstring;
+{4}new skBE: bitstring;
+{5}new gk: bitstring;
+{6}out(c, (pkM(skAM),pkE(skAE),pkM(skBM),pkE(skBE)));
+{7}out(c, (skAE,skBE));
+(
+    {8}!
+    {9}let skAM_1: bitstring = skAM in
+    {10}let skAE_1: bitstring = skAE in
+    {11}let pinBM: bitstring = pkM(skBM) in
+    {12}let pinBE: bitstring = pkE(skBE) in
+    {13}let gk_1: bitstring = gk in
+    {14}let pkAM: bitstring = pkM(skAM_1) in
+    {15}let pkAE: bitstring = pkE(skAE_1) in
+    {16}let pkBM: bitstring = pinBM in
+    {17}let pkBE: bitstring = pinBE in
+    {18}new s: bitstring;
+    {19}new nA: bitstring;
+    {20}new rA: bitstring;
+    {21}let xpk: bitstring = kpk(s) in
+    {22}let cA: bitstring = h((lCommit,rA)) in
+    {23}out(c, (pkAM,pkAE,nA,cA,xpk));
+    {24}in(c, (=pkBM,=pkBE,nB: bitstring,ct: bitstring,rB: bitstring,sigBM: bitstring,sigBE: bitstring,macB: bitstring));
+    {25}let th1: bitstring = h((pkAM,pkAE,nA,cA,xpk,pkBM,pkBE,nB,ct)) in
+    {26}let th2: bitstring = h((th1,rB)) in
+    {27}if (vM(pkBM,(tagB,th2),sigBM) = true) then
+    {28}if (vE(pkBE,(tagB,th2),sigBE) = true) then
+    {29}let ss: bitstring = kdec(s,ct) in
+    {30}if (macB = mac(kdf((ss,kdf(gk_1,(lCMix,empty))),(lConfBG,th2)),(tagB,th2))) then
+    {31}event AcceptA(pkAE,pkBE,th2,ss);
+    {32}let th3: bitstring = h((th2,sigBM,sigBE,macB)) in
+    {33}let sigAM: bitstring = sgM((tagA,th3),skAM_1) in
+    {34}let sigAE: bitstring = sgE((tagA,th3),skAE_1) in
+    {35}let macA: bitstring = mac(kdf((ss,kdf(gk_1,(lCMix,empty))),(lConfAG,th2)),(tagA,th3)) in
+    {36}event RunA(pkAE,pkBE,th3,ss);
+    {37}out(c, (rA,sigAM,sigAE,macA));
+    {38}let fin: bitstring = h((th3,rA,sigAM,sigAE,macA)) in
+    {39}let S0: bitstring = kdf(ss,(lSess,fin)) in
+    {40}let S: bitstring = kdf((S0,kdf(gk_1,(lMix,empty))),(lSess5,fin)) in
+    {41}out(c, senc(S,secA))
+) | (
+    {42}!
+    {43}let skBM_1: bitstring = skBM in
+    {44}let skBE_1: bitstring = skBE in
+    {45}let pinAM: bitstring = pkM(skAM) in
+    {46}let pinAE: bitstring = pkE(skAE) in
+    {47}let gk_2: bitstring = gk in
+    {48}let pkBM_1: bitstring = pkM(skBM_1) in
+    {49}let pkBE_1: bitstring = pkE(skBE_1) in
+    {50}let pkAM_1: bitstring = pinAM in
+    {51}let pkAE_1: bitstring = pinAE in
+    {52}in(c, (=pkAM_1,=pkAE_1,nA_1: bitstring,cA_1: bitstring,xpk_1: bitstring));
+    {53}new r: bitstring;
+    {54}new nB_1: bitstring;
+    {55}new rB_1: bitstring;
+    {56}let ct_1: bitstring = kct(xpk_1,r) in
+    {57}let ss_1: bitstring = kss(xpk_1,r) in
+    {58}let th1_1: bitstring = h((pkAM_1,pkAE_1,nA_1,cA_1,xpk_1,pkBM_1,pkBE_1,nB_1,ct_1)) in
+    {59}let th2_1: bitstring = h((th1_1,rB_1)) in
+    {60}let sigBM_1: bitstring = sgM((tagB,th2_1),skBM_1) in
+    {61}let sigBE_1: bitstring = sgE((tagB,th2_1),skBE_1) in
+    {62}let macB_1: bitstring = mac(kdf((ss_1,kdf(gk_2,(lCMix,empty))),(lConfBG,th2_1)),(tagB,th2_1)) in
+    {63}event RunB(pkAE_1,pkBE_1,th2_1,ss_1);
+    {64}out(c, (pkBM_1,pkBE_1,nB_1,ct_1,rB_1,sigBM_1,sigBE_1,macB_1));
+    {65}in(c, (rA_1: bitstring,sigAM_1: bitstring,sigAE_1: bitstring,macA_1: bitstring));
+    {66}if (h((lCommit,rA_1)) = cA_1) then
+    {67}let th3_1: bitstring = h((th2_1,sigBM_1,sigBE_1,macB_1)) in
+    {68}if (vM(pkAM_1,(tagA,th3_1),sigAM_1) = true) then
+    {69}if (vE(pkAE_1,(tagA,th3_1),sigAE_1) = true) then
+    {70}if (macA_1 = mac(kdf((ss_1,kdf(gk_2,(lCMix,empty))),(lConfAG,th2_1)),(tagA,th3_1))) then
+    {71}event AcceptB(pkAE_1,pkBE_1,th3_1,ss_1);
+    {72}let fin_1: bitstring = h((th3_1,rA_1,sigAM_1,sigAE_1,macA_1)) in
+    {73}let S0_1: bitstring = kdf(ss_1,(lSess,fin_1)) in
+    {74}let S_1: bitstring = kdf((S0_1,kdf(gk_2,(lMix,empty))),(lSess5,fin_1)) in
+    {75}out(c, senc(S_1,secB))
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}new skAM: bitstring;
+{2}new skAE: bitstring;
+{3}new skBM: bitstring;
+{4}new skBE: bitstring;
+{5}new gk: bitstring;
+{6}out(c, (pkM(skAM),pkE(skAE),pkM(skBM),pkE(skBE)));
+{7}out(c, (skAE,skBE));
+(
+    {8}!
+    {18}new s: bitstring;
+    {19}new nA: bitstring;
+    {20}new rA: bitstring;
+    {22}let cA: bitstring = h((lCommit,rA)) in
+    {21}let xpk: bitstring = kpk(s) in
+    {10}let skAE_1: bitstring = skAE in
+    {15}let pkAE: bitstring = pkE(skAE_1) in
+    {9}let skAM_1: bitstring = skAM in
+    {14}let pkAM: bitstring = pkM(skAM_1) in
+    {23}out(c, (pkAM,pkAE,nA,cA,xpk));
+    {12}let pinBE: bitstring = pkE(skBE) in
+    {17}let pkBE: bitstring = pinBE in
+    {11}let pinBM: bitstring = pkM(skBM) in
+    {16}let pkBM: bitstring = pinBM in
+    {24}in(c, (=pkBM,=pkBE,nB: bitstring,ct: bitstring,rB: bitstring,sigBM: bitstring,sigBE: bitstring,macB: bitstring));
+    {25}let th1: bitstring = h((pkAM,pkAE,nA,cA,xpk,pkBM,pkBE,nB,ct)) in
+    {26}let th2: bitstring = h((th1,rB)) in
+    {27}if (vM(pkBM,(tagB,th2),sigBM) = true) then
+    {28}if (vE(pkBE,(tagB,th2),sigBE) = true) then
+    {29}let ss: bitstring = kdec(s,ct) in
+    {13}let gk_1: bitstring = gk in
+    {30}if (macB = mac(kdf((ss,kdf(gk_1,(lCMix,empty))),(lConfBG,th2)),(tagB,th2))) then
+    {31}event AcceptA(pkAE,pkBE,th2,ss);
+    {32}let th3: bitstring = h((th2,sigBM,sigBE,macB)) in
+    {36}event RunA(pkAE,pkBE,th3,ss);
+    {35}let macA: bitstring = mac(kdf((ss,kdf(gk_1,(lCMix,empty))),(lConfAG,th2)),(tagA,th3)) in
+    {34}let sigAE: bitstring = sgE((tagA,th3),skAE_1) in
+    {33}let sigAM: bitstring = sgM((tagA,th3),skAM_1) in
+    {37}out(c, (rA,sigAM,sigAE,macA));
+    {38}let fin: bitstring = h((th3,rA,sigAM,sigAE,macA)) in
+    {39}let S0: bitstring = kdf(ss,(lSess,fin)) in
+    {40}let S: bitstring = kdf((S0,kdf(gk_1,(lMix,empty))),(lSess5,fin)) in
+    {41}out(c, senc(S,secA))
+) | (
+    {42}!
+    {46}let pinAE: bitstring = pkE(skAE) in
+    {51}let pkAE_1: bitstring = pinAE in
+    {45}let pinAM: bitstring = pkM(skAM) in
+    {50}let pkAM_1: bitstring = pinAM in
+    {52}in(c, (=pkAM_1,=pkAE_1,nA_1: bitstring,cA_1: bitstring,xpk_1: bitstring));
+    {53}new r: bitstring;
+    {54}new nB_1: bitstring;
+    {55}new rB_1: bitstring;
+    {56}let ct_1: bitstring = kct(xpk_1,r) in
+    {44}let skBE_1: bitstring = skBE in
+    {49}let pkBE_1: bitstring = pkE(skBE_1) in
+    {43}let skBM_1: bitstring = skBM in
+    {48}let pkBM_1: bitstring = pkM(skBM_1) in
+    {58}let th1_1: bitstring = h((pkAM_1,pkAE_1,nA_1,cA_1,xpk_1,pkBM_1,pkBE_1,nB_1,ct_1)) in
+    {59}let th2_1: bitstring = h((th1_1,rB_1)) in
+    {57}let ss_1: bitstring = kss(xpk_1,r) in
+    {63}event RunB(pkAE_1,pkBE_1,th2_1,ss_1);
+    {47}let gk_2: bitstring = gk in
+    {62}let macB_1: bitstring = mac(kdf((ss_1,kdf(gk_2,(lCMix,empty))),(lConfBG,th2_1)),(tagB,th2_1)) in
+    {61}let sigBE_1: bitstring = sgE((tagB,th2_1),skBE_1) in
+    {60}let sigBM_1: bitstring = sgM((tagB,th2_1),skBM_1) in
+    {64}out(c, (pkBM_1,pkBE_1,nB_1,ct_1,rB_1,sigBM_1,sigBE_1,macB_1));
+    {65}in(c, (rA_1: bitstring,sigAM_1: bitstring,sigAE_1: bitstring,macA_1: bitstring));
+    {66}if (h((lCommit,rA_1)) = cA_1) then
+    {67}let th3_1: bitstring = h((th2_1,sigBM_1,sigBE_1,macB_1)) in
+    {68}if (vM(pkAM_1,(tagA,th3_1),sigAM_1) = true) then
+    {69}if (vE(pkAE_1,(tagA,th3_1),sigAE_1) = true) then
+    {70}if (macA_1 = mac(kdf((ss_1,kdf(gk_2,(lCMix,empty))),(lConfAG,th2_1)),(tagA,th3_1))) then
+    {71}event AcceptB(pkAE_1,pkBE_1,th3_1,ss_1);
+    {72}let fin_1: bitstring = h((th3_1,rA_1,sigAM_1,sigAE_1,macA_1)) in
+    {73}let S0_1: bitstring = kdf(ss_1,(lSess,fin_1)) in
+    {74}let S_1: bitstring = kdf((S0_1,kdf(gk_2,(lMix,empty))),(lSess5,fin_1)) in
+    {75}out(c, senc(S_1,secB))
+)
+
+-- Query not attacker(secA[]) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 149 rules (56 with conclusion selected). Queue: 13 rules.
+400 rules inserted. Base: 173 rules (61 with conclusion selected). Queue: 2 rules.
+Starting query not attacker(secA[])
+RESULT not attacker(secA[]) is true.
+-- Query not attacker(secB[]) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 149 rules (56 with conclusion selected). Queue: 13 rules.
+400 rules inserted. Base: 173 rules (61 with conclusion selected). Queue: 2 rules.
+Starting query not attacker(secB[])
+RESULT not attacker(secB[]) is true.
+-- Query inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 156 rules (56 with conclusion selected). Queue: 15 rules.
+400 rules inserted. Base: 179 rules (61 with conclusion selected). Queue: 3 rules.
+Starting query inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k))
+goal reachable: b-inj-event(RunB(pkE(skAE[]),pkE(skBE[]),h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),kss(kpk(s_1),r_1)),@occ63_1) -> inj-event(AcceptA(pkE(skAE[]),pkE(skBE[]),h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),kss(kpk(s_1),r_1)),@occ31_1)
+The hypothesis occurs strictly before the conclusion.
+Abbreviations:
+nA_2 = nA[!1 = @sid]
+rA_2 = rA[!1 = @sid]
+s_1 = s[!1 = @sid]
+nB_2 = nB_1[xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_1]
+r_1 = r[xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_1]
+rB_2 = rB_1[xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_1]
+@occ31_1 = @occ31[macB = mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),sigBE = sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),sigBM = sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),rB = rB_2,ct = kct(kpk(s_1),r_1),nB = nB_2,!1 = @sid]
+@occ63_1 = @occ63[xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_1]
+RESULT inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is true.
+-- Query inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 151 rules (56 with conclusion selected). Queue: 12 rules.
+400 rules inserted. Base: 190 rules (60 with conclusion selected). Queue: 4 rules.
+Starting query inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k))
+goal reachable: b-inj-event(RunA(pkE(skAE[]),pkE(skBE[]),h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))))),kss(kpk(s_1),r_1)),@occ36_1) -> inj-event(AcceptB(pkE(skAE[]),pkE(skBE[]),h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))))),kss(kpk(s_1),r_1)),@occ71_1)
+The hypothesis occurs strictly before the conclusion.
+Abbreviations:
+nA_2 = nA[!1 = @sid]
+rA_2 = rA[!1 = @sid]
+s_1 = s[!1 = @sid]
+nB_2 = nB_1[xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_1]
+r_1 = r[xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_1]
+rB_2 = rB_1[xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_1]
+@occ71_1 = @occ71[macA_1 = mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfAG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))))))),sigAE_1 = sgE((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))),skAE[]),sigAM_1 = sgM((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))),skAM[]),rA_1 = rA_2,xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_1]
+@occ36_1 = @occ36[macB = mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),sigBE = sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),sigBM = sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),rB = rB_2,ct = kct(kpk(s_1),r_1),nB = nB_2,!1 = @sid]
+RESULT inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is true.
+-- Query not event(AcceptA(a,b,t,k)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 156 rules (56 with conclusion selected). Queue: 15 rules.
+400 rules inserted. Base: 171 rules (61 with conclusion selected). Queue: 3 rules.
+Starting query not event(AcceptA(a,b,t,k))
+goal reachable: event(AcceptA(pkE(skAE[]),pkE(skBE[]),h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),kss(kpk(s_1),r_1)))
+Abbreviations:
+nA_2 = nA[!1 = @sid]
+rA_2 = rA[!1 = @sid]
+s_1 = s[!1 = @sid]
+nB_2 = nB_1[xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_1]
+r_1 = r[xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_1]
+rB_2 = rB_1[xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_1]
+
+Derivation:
+Abbreviations:
+nA_2 = nA[!1 = @sid]
+rA_2 = rA[!1 = @sid]
+s_1 = s[!1 = @sid]
+nB_2 = nB_1[xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_1]
+r_1 = r[xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_1]
+rB_2 = rB_1[xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_1]
+
+1. The message (pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1)) may be sent to the attacker at output {23}.
+attacker((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1))).
+
+2. By 1, the attacker may know (pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1)).
+Using the function 5-proj-5-tuple the attacker may obtain kpk(s_1).
+attacker(kpk(s_1)).
+
+3. By 1, the attacker may know (pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1)).
+Using the function 4-proj-5-tuple the attacker may obtain h((lCommit,rA_2)).
+attacker(h((lCommit,rA_2))).
+
+4. By 1, the attacker may know (pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1)).
+Using the function 3-proj-5-tuple the attacker may obtain nA_2.
+attacker(nA_2).
+
+5. The message (pkM(skAM[]),pkE(skAE[]),pkM(skBM[]),pkE(skBE[])) may be sent to the attacker at output {6}.
+attacker((pkM(skAM[]),pkE(skAE[]),pkM(skBM[]),pkE(skBE[]))).
+
+6. By 5, the attacker may know (pkM(skAM[]),pkE(skAE[]),pkM(skBM[]),pkE(skBE[])).
+Using the function 2-proj-4-tuple the attacker may obtain pkE(skAE[]).
+attacker(pkE(skAE[])).
+
+7. By 5, the attacker may know (pkM(skAM[]),pkE(skAE[]),pkM(skBM[]),pkE(skBE[])).
+Using the function 1-proj-4-tuple the attacker may obtain pkM(skAM[]).
+attacker(pkM(skAM[])).
+
+8. By 7, the attacker may know pkM(skAM[]).
+By 6, the attacker may know pkE(skAE[]).
+By 4, the attacker may know nA_2.
+By 3, the attacker may know h((lCommit,rA_2)).
+By 2, the attacker may know kpk(s_1).
+Using the function 5-tuple the attacker may obtain (pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1)).
+attacker((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1))).
+
+9. The message (pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1)) that the attacker may have by 8 may be received at input {52}.
+So the message (pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1),rB_2,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))) may be sent to the attacker at output {64}.
+attacker((pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1),rB_2,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))))).
+
+10. By 9, the attacker may know (pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1),rB_2,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))).
+Using the function 8-proj-8-tuple the attacker may obtain mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))).
+attacker(mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))).
+
+11. The message (skAE[],skBE[]) may be sent to the attacker at output {7}.
+attacker((skAE[],skBE[])).
+
+12. By 11, the attacker may know (skAE[],skBE[]).
+Using the function 2-proj-2-tuple the attacker may obtain skBE[].
+attacker(skBE[]).
+
+13. By 9, the attacker may know (pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1),rB_2,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))).
+Using the function 5-proj-8-tuple the attacker may obtain rB_2.
+attacker(rB_2).
+
+14. By 9, the attacker may know (pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1),rB_2,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))).
+Using the function 4-proj-8-tuple the attacker may obtain kct(kpk(s_1),r_1).
+attacker(kct(kpk(s_1),r_1)).
+
+15. By 9, the attacker may know (pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1),rB_2,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))).
+Using the function 3-proj-8-tuple the attacker may obtain nB_2.
+attacker(nB_2).
+
+16. By 5, the attacker may know (pkM(skAM[]),pkE(skAE[]),pkM(skBM[]),pkE(skBE[])).
+Using the function 4-proj-4-tuple the attacker may obtain pkE(skBE[]).
+attacker(pkE(skBE[])).
+
+17. By 5, the attacker may know (pkM(skAM[]),pkE(skAE[]),pkM(skBM[]),pkE(skBE[])).
+Using the function 3-proj-4-tuple the attacker may obtain pkM(skBM[]).
+attacker(pkM(skBM[])).
+
+18. By 7, the attacker may know pkM(skAM[]).
+By 6, the attacker may know pkE(skAE[]).
+By 4, the attacker may know nA_2.
+By 3, the attacker may know h((lCommit,rA_2)).
+By 2, the attacker may know kpk(s_1).
+By 17, the attacker may know pkM(skBM[]).
+By 16, the attacker may know pkE(skBE[]).
+By 15, the attacker may know nB_2.
+By 14, the attacker may know kct(kpk(s_1),r_1).
+Using the function 9-tuple the attacker may obtain (pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1)).
+attacker((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))).
+
+19. By 18, the attacker may know (pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1)).
+Using the function h the attacker may obtain h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))).
+attacker(h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1)))).
+
+20. By 19, the attacker may know h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))).
+By 13, the attacker may know rB_2.
+Using the function 2-tuple the attacker may obtain (h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2).
+attacker((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)).
+
+21. By 20, the attacker may know (h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2).
+Using the function h the attacker may obtain h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)).
+attacker(h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))).
+
+22. Using the function tagB the attacker may obtain tagB.
+attacker(tagB).
+
+23. By 22, the attacker may know tagB.
+By 21, the attacker may know h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)).
+Using the function 2-tuple the attacker may obtain (tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))).
+attacker((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))).
+
+24. By 23, the attacker may know (tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))).
+By 12, the attacker may know skBE[].
+Using the function sgE the attacker may obtain sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]).
+attacker(sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[])).
+
+25. By 9, the attacker may know (pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1),rB_2,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))).
+Using the function 6-proj-8-tuple the attacker may obtain sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]).
+attacker(sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[])).
+
+26. By 17, the attacker may know pkM(skBM[]).
+By 16, the attacker may know pkE(skBE[]).
+By 15, the attacker may know nB_2.
+By 14, the attacker may know kct(kpk(s_1),r_1).
+By 13, the attacker may know rB_2.
+By 25, the attacker may know sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]).
+By 24, the attacker may know sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]).
+By 10, the attacker may know mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))).
+Using the function 8-tuple the attacker may obtain (pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1),rB_2,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))).
+attacker((pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1),rB_2,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))))).
+
+27. The message (pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1),rB_2,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))) that the attacker may have by 26 may be received at input {24}.
+So event AcceptA(pkE(skAE[]),pkE(skBE[]),h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),kss(kpk(s_1),r_1)) may be executed at {31}.
+event(AcceptA(pkE(skAE[]),pkE(skBE[]),h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),kss(kpk(s_1),r_1))).
+
+28. By 27, event(AcceptA(pkE(skAE[]),pkE(skBE[]),h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),kss(kpk(s_1),r_1))).
+The goal is reached, represented in the following fact:
+event(AcceptA(pkE(skAE[]),pkE(skBE[]),h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),kss(kpk(s_1),r_1))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new skAM: bitstring creating skAM_2 at {1}
+
+new skAE: bitstring creating skAE_2 at {2}
+
+new skBM: bitstring creating skBM_2 at {3}
+
+new skBE: bitstring creating skBE_2 at {4}
+
+new gk: bitstring creating gk_3 at {5}
+
+out(c, (~M,~M_1,~M_2,~M_3)) with ~M = pkM(skAM_2), ~M_1 = pkE(skAE_2), ~M_2 = pkM(skBM_2), ~M_3 = pkE(skBE_2) at {6}
+
+out(c, (~M_4,~M_5)) with ~M_4 = skAE_2, ~M_5 = skBE_2 at {7}
+
+new s: bitstring creating s_2 at {18} in copy a
+
+new nA: bitstring creating nA_3 at {19} in copy a
+
+new rA: bitstring creating rA_3 at {20} in copy a
+
+out(c, (~M_6,~M_7,~M_8,~M_9,~M_10)) with ~M_6 = pkM(skAM_2), ~M_7 = pkE(skAE_2), ~M_8 = nA_3, ~M_9 = h((lCommit,rA_3)), ~M_10 = kpk(s_2) at {23} in copy a
+
+in(c, (~M,~M_1,~M_8,~M_9,~M_10)) with ~M = pkM(skAM_2), ~M_1 = pkE(skAE_2), ~M_8 = nA_3, ~M_9 = h((lCommit,rA_3)), ~M_10 = kpk(s_2) at {52} in copy a_1
+
+new r: bitstring creating r_2 at {53} in copy a_1
+
+new nB_1: bitstring creating nB_3 at {54} in copy a_1
+
+new rB_1: bitstring creating rB_3 at {55} in copy a_1
+
+event RunB(pkE(skAE_2),pkE(skBE_2),h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_3,kct(kpk(s_2),r_2))),rB_3)),kss(kpk(s_2),r_2)) at {63} in copy a_1
+
+out(c, (~M_11,~M_12,~M_13,~M_14,~M_15,~M_16,~M_17,~M_18)) with ~M_11 = pkM(skBM_2), ~M_12 = pkE(skBE_2), ~M_13 = nB_3, ~M_14 = kct(kpk(s_2),r_2), ~M_15 = rB_3, ~M_16 = sgM((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_3,kct(kpk(s_2),r_2))),rB_3))),skBM_2), ~M_17 = sgE((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_3,kct(kpk(s_2),r_2))),rB_3))),skBE_2), ~M_18 = mac(kdf((kss(kpk(s_2),r_2),kdf(gk_3,(lCMix,empty))),(lConfBG,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_3,kct(kpk(s_2),r_2))),rB_3)))),(tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_3,kct(kpk(s_2),r_2))),rB_3)))) at {64} in copy a_1
+
+in(c, (~M_2,~M_3,~M_13,~M_14,~M_15,~M_16,sgE((tagB,h((h((~M,~M_1,~M_8,~M_9,~M_10,~M_2,~M_3,~M_13,~M_14)),~M_15))),~M_5),~M_18)) with ~M_2 = pkM(skBM_2), ~M_3 = pkE(skBE_2), ~M_13 = nB_3, ~M_14 = kct(kpk(s_2),r_2), ~M_15 = rB_3, ~M_16 = sgM((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_3,kct(kpk(s_2),r_2))),rB_3))),skBM_2), sgE((tagB,h((h((~M,~M_1,~M_8,~M_9,~M_10,~M_2,~M_3,~M_13,~M_14)),~M_15))),~M_5) = sgE((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_3,kct(kpk(s_2),r_2))),rB_3))),skBE_2), ~M_18 = mac(kdf((kss(kpk(s_2),r_2),kdf(gk_3,(lCMix,empty))),(lConfBG,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_3,kct(kpk(s_2),r_2))),rB_3)))),(tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_3,kct(kpk(s_2),r_2))),rB_3)))) at {24} in copy a
+
+event AcceptA(pkE(skAE_2),pkE(skBE_2),h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_3,kct(kpk(s_2),r_2))),rB_3)),kss(kpk(s_2),r_2)) at {31} in copy a (goal)
+
+The event AcceptA(pkE(skAE_2),pkE(skBE_2),h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_3,kct(kpk(s_2),r_2))),rB_3)),kss(kpk(s_2),r_2)) is executed at {31} in copy a.
+A trace has been found.
+RESULT not event(AcceptA(a,b,t,k)) is false.
+-- Query not event(AcceptB(a,b,t,k)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 151 rules (56 with conclusion selected). Queue: 12 rules.
+400 rules inserted. Base: 184 rules (60 with conclusion selected). Queue: 4 rules.
+Starting query not event(AcceptB(a,b,t,k))
+goal reachable: event(AcceptB(pkE(skAE[]),pkE(skBE[]),h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))))),kss(kpk(s_1),r_1)))
+Abbreviations:
+nA_2 = nA[!1 = @sid]
+rA_2 = rA[!1 = @sid]
+s_1 = s[!1 = @sid]
+nB_2 = nB_1[xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_1]
+r_1 = r[xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_1]
+rB_2 = rB_1[xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_1]
+
+Derivation:
+Abbreviations:
+nA_2 = nA[!1 = @sid]
+rA_2 = rA[!1 = @sid]
+s_1 = s[!1 = @sid]
+nB_2 = nB_1[xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_1]
+r_1 = r[xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_1]
+rB_2 = rB_1[xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_1]
+nB_3 = nB_1[xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_2]
+r_2 = r[xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_2]
+rB_3 = rB_1[xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_2]
+
+1. The message (pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1)) may be sent to the attacker at output {23}.
+attacker((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1))).
+
+2. By 1, the attacker may know (pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1)).
+Using the function 5-proj-5-tuple the attacker may obtain kpk(s_1).
+attacker(kpk(s_1)).
+
+3. By 1, the attacker may know (pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1)).
+Using the function 4-proj-5-tuple the attacker may obtain h((lCommit,rA_2)).
+attacker(h((lCommit,rA_2))).
+
+4. By 1, the attacker may know (pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1)).
+Using the function 3-proj-5-tuple the attacker may obtain nA_2.
+attacker(nA_2).
+
+5. The message (pkM(skAM[]),pkE(skAE[]),pkM(skBM[]),pkE(skBE[])) may be sent to the attacker at output {6}.
+attacker((pkM(skAM[]),pkE(skAE[]),pkM(skBM[]),pkE(skBE[]))).
+
+6. By 5, the attacker may know (pkM(skAM[]),pkE(skAE[]),pkM(skBM[]),pkE(skBE[])).
+Using the function 2-proj-4-tuple the attacker may obtain pkE(skAE[]).
+attacker(pkE(skAE[])).
+
+7. By 5, the attacker may know (pkM(skAM[]),pkE(skAE[]),pkM(skBM[]),pkE(skBE[])).
+Using the function 1-proj-4-tuple the attacker may obtain pkM(skAM[]).
+attacker(pkM(skAM[])).
+
+8. By 7, the attacker may know pkM(skAM[]).
+By 6, the attacker may know pkE(skAE[]).
+By 4, the attacker may know nA_2.
+By 3, the attacker may know h((lCommit,rA_2)).
+By 2, the attacker may know kpk(s_1).
+Using the function 5-tuple the attacker may obtain (pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1)).
+attacker((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1))).
+
+9. The message (pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1)) that the attacker may have by 8 may be received at input {52}.
+So the message (pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1),rB_2,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))) may be sent to the attacker at output {64}.
+attacker((pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1),rB_2,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))))).
+
+10. By 9, the attacker may know (pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1),rB_2,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))).
+Using the function 8-proj-8-tuple the attacker may obtain mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))).
+attacker(mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))).
+
+11. The message (skAE[],skBE[]) may be sent to the attacker at output {7}.
+attacker((skAE[],skBE[])).
+
+12. By 11, the attacker may know (skAE[],skBE[]).
+Using the function 2-proj-2-tuple the attacker may obtain skBE[].
+attacker(skBE[]).
+
+13. By 9, the attacker may know (pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1),rB_2,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))).
+Using the function 5-proj-8-tuple the attacker may obtain rB_2.
+attacker(rB_2).
+
+14. By 9, the attacker may know (pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1),rB_2,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))).
+Using the function 4-proj-8-tuple the attacker may obtain kct(kpk(s_1),r_1).
+attacker(kct(kpk(s_1),r_1)).
+
+15. By 9, the attacker may know (pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1),rB_2,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))).
+Using the function 3-proj-8-tuple the attacker may obtain nB_2.
+attacker(nB_2).
+
+16. By 5, the attacker may know (pkM(skAM[]),pkE(skAE[]),pkM(skBM[]),pkE(skBE[])).
+Using the function 4-proj-4-tuple the attacker may obtain pkE(skBE[]).
+attacker(pkE(skBE[])).
+
+17. By 5, the attacker may know (pkM(skAM[]),pkE(skAE[]),pkM(skBM[]),pkE(skBE[])).
+Using the function 3-proj-4-tuple the attacker may obtain pkM(skBM[]).
+attacker(pkM(skBM[])).
+
+18. By 7, the attacker may know pkM(skAM[]).
+By 6, the attacker may know pkE(skAE[]).
+By 4, the attacker may know nA_2.
+By 3, the attacker may know h((lCommit,rA_2)).
+By 2, the attacker may know kpk(s_1).
+By 17, the attacker may know pkM(skBM[]).
+By 16, the attacker may know pkE(skBE[]).
+By 15, the attacker may know nB_2.
+By 14, the attacker may know kct(kpk(s_1),r_1).
+Using the function 9-tuple the attacker may obtain (pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1)).
+attacker((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))).
+
+19. By 18, the attacker may know (pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1)).
+Using the function h the attacker may obtain h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))).
+attacker(h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1)))).
+
+20. By 19, the attacker may know h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))).
+By 13, the attacker may know rB_2.
+Using the function 2-tuple the attacker may obtain (h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2).
+attacker((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)).
+
+21. By 20, the attacker may know (h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2).
+Using the function h the attacker may obtain h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)).
+attacker(h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))).
+
+22. Using the function tagB the attacker may obtain tagB.
+attacker(tagB).
+
+23. By 22, the attacker may know tagB.
+By 21, the attacker may know h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)).
+Using the function 2-tuple the attacker may obtain (tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))).
+attacker((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))).
+
+24. By 23, the attacker may know (tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))).
+By 12, the attacker may know skBE[].
+Using the function sgE the attacker may obtain sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]).
+attacker(sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[])).
+
+25. By 9, the attacker may know (pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1),rB_2,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))).
+Using the function 6-proj-8-tuple the attacker may obtain sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]).
+attacker(sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[])).
+
+26. By 17, the attacker may know pkM(skBM[]).
+By 16, the attacker may know pkE(skBE[]).
+By 15, the attacker may know nB_2.
+By 14, the attacker may know kct(kpk(s_1),r_1).
+By 13, the attacker may know rB_2.
+By 25, the attacker may know sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]).
+By 24, the attacker may know sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]).
+By 10, the attacker may know mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))).
+Using the function 8-tuple the attacker may obtain (pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1),rB_2,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))).
+attacker((pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1),rB_2,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))))).
+
+27. The message (pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1),rB_2,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))) that the attacker may have by 26 may be received at input {24}.
+So the message (rA_2,sgM((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))),skAM[]),sgE((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))),skAE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfAG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))))) may be sent to the attacker at output {37}.
+attacker((rA_2,sgM((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))),skAM[]),sgE((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))),skAE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfAG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))))))))).
+
+28. By 27, the attacker may know (rA_2,sgM((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))),skAM[]),sgE((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))),skAE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfAG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))))).
+Using the function 4-proj-4-tuple the attacker may obtain mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfAG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))))))).
+attacker(mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfAG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))))).
+
+29. By 11, the attacker may know (skAE[],skBE[]).
+Using the function 1-proj-2-tuple the attacker may obtain skAE[].
+attacker(skAE[]).
+
+30. By 21, the attacker may know h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)).
+By 25, the attacker may know sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]).
+By 24, the attacker may know sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]).
+By 10, the attacker may know mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))).
+Using the function 4-tuple the attacker may obtain (h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))).
+attacker((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))))).
+
+31. By 30, the attacker may know (h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))).
+Using the function h the attacker may obtain h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))))).
+attacker(h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))).
+
+32. Using the function tagA the attacker may obtain tagA.
+attacker(tagA).
+
+33. By 32, the attacker may know tagA.
+By 31, the attacker may know h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))))).
+Using the function 2-tuple the attacker may obtain (tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))).
+attacker((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))))))).
+
+34. By 33, the attacker may know (tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))).
+By 29, the attacker may know skAE[].
+Using the function sgE the attacker may obtain sgE((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))),skAE[]).
+attacker(sgE((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))),skAE[])).
+
+35. By 27, the attacker may know (rA_2,sgM((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))),skAM[]),sgE((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))),skAE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfAG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))))).
+Using the function 2-proj-4-tuple the attacker may obtain sgM((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))),skAM[]).
+attacker(sgM((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))),skAM[])).
+
+36. The message (pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1)) that the attacker may have by 8 may be received at input {52}.
+So the message (pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2),rB_3,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBE[]),mac(kdf((kss(kpk(s_1),r_2),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))))) may be sent to the attacker at output {64}.
+attacker((pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2),rB_3,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBE[]),mac(kdf((kss(kpk(s_1),r_2),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))))).
+
+37. By 36, the attacker may know (pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2),rB_3,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBE[]),mac(kdf((kss(kpk(s_1),r_2),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))))).
+Using the function 8-proj-8-tuple the attacker may obtain mac(kdf((kss(kpk(s_1),r_2),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))).
+attacker(mac(kdf((kss(kpk(s_1),r_2),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))))).
+
+38. By 36, the attacker may know (pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2),rB_3,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBE[]),mac(kdf((kss(kpk(s_1),r_2),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))))).
+Using the function 5-proj-8-tuple the attacker may obtain rB_3.
+attacker(rB_3).
+
+39. By 36, the attacker may know (pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2),rB_3,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBE[]),mac(kdf((kss(kpk(s_1),r_2),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))))).
+Using the function 4-proj-8-tuple the attacker may obtain kct(kpk(s_1),r_2).
+attacker(kct(kpk(s_1),r_2)).
+
+40. By 36, the attacker may know (pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2),rB_3,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBE[]),mac(kdf((kss(kpk(s_1),r_2),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))))).
+Using the function 3-proj-8-tuple the attacker may obtain nB_3.
+attacker(nB_3).
+
+41. By 7, the attacker may know pkM(skAM[]).
+By 6, the attacker may know pkE(skAE[]).
+By 4, the attacker may know nA_2.
+By 3, the attacker may know h((lCommit,rA_2)).
+By 2, the attacker may know kpk(s_1).
+By 17, the attacker may know pkM(skBM[]).
+By 16, the attacker may know pkE(skBE[]).
+By 40, the attacker may know nB_3.
+By 39, the attacker may know kct(kpk(s_1),r_2).
+Using the function 9-tuple the attacker may obtain (pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2)).
+attacker((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))).
+
+42. By 41, the attacker may know (pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2)).
+Using the function h the attacker may obtain h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))).
+attacker(h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2)))).
+
+43. By 42, the attacker may know h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))).
+By 38, the attacker may know rB_3.
+Using the function 2-tuple the attacker may obtain (h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3).
+attacker((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)).
+
+44. By 43, the attacker may know (h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3).
+Using the function h the attacker may obtain h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)).
+attacker(h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))).
+
+45. By 22, the attacker may know tagB.
+By 44, the attacker may know h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)).
+Using the function 2-tuple the attacker may obtain (tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))).
+attacker((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))).
+
+46. By 45, the attacker may know (tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))).
+By 12, the attacker may know skBE[].
+Using the function sgE the attacker may obtain sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBE[]).
+attacker(sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBE[])).
+
+47. By 36, the attacker may know (pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2),rB_3,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBE[]),mac(kdf((kss(kpk(s_1),r_2),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))))).
+Using the function 6-proj-8-tuple the attacker may obtain sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBM[]).
+attacker(sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBM[])).
+
+48. By 17, the attacker may know pkM(skBM[]).
+By 16, the attacker may know pkE(skBE[]).
+By 40, the attacker may know nB_3.
+By 39, the attacker may know kct(kpk(s_1),r_2).
+By 38, the attacker may know rB_3.
+By 47, the attacker may know sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBM[]).
+By 46, the attacker may know sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBE[]).
+By 37, the attacker may know mac(kdf((kss(kpk(s_1),r_2),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))).
+Using the function 8-tuple the attacker may obtain (pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2),rB_3,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBE[]),mac(kdf((kss(kpk(s_1),r_2),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))))).
+attacker((pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2),rB_3,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBE[]),mac(kdf((kss(kpk(s_1),r_2),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))))).
+
+49. The message (pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2),rB_3,sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBE[]),mac(kdf((kss(kpk(s_1),r_2),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))))) that the attacker may have by 48 may be received at input {24}.
+So the message (rA_2,sgM((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBE[]),mac(kdf((kss(kpk(s_1),r_2),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))))))),skAM[]),sgE((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBE[]),mac(kdf((kss(kpk(s_1),r_2),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))))))),skAE[]),mac(kdf((kss(kpk(s_1),r_2),kdf(gk[],(lCMix,empty))),(lConfAG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))),(tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBE[]),mac(kdf((kss(kpk(s_1),r_2),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))))))))) may be sent to the attacker at output {37}.
+attacker((rA_2,sgM((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBE[]),mac(kdf((kss(kpk(s_1),r_2),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))))))),skAM[]),sgE((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBE[]),mac(kdf((kss(kpk(s_1),r_2),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))))))),skAE[]),mac(kdf((kss(kpk(s_1),r_2),kdf(gk[],(lCMix,empty))),(lConfAG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))),(tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBE[]),mac(kdf((kss(kpk(s_1),r_2),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))))))))).
+
+50. By 49, the attacker may know (rA_2,sgM((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBE[]),mac(kdf((kss(kpk(s_1),r_2),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))))))),skAM[]),sgE((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBE[]),mac(kdf((kss(kpk(s_1),r_2),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))))))),skAE[]),mac(kdf((kss(kpk(s_1),r_2),kdf(gk[],(lCMix,empty))),(lConfAG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))),(tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))),skBE[]),mac(kdf((kss(kpk(s_1),r_2),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_3,kct(kpk(s_1),r_2))),rB_3))))))))).
+Using the function 1-proj-4-tuple the attacker may obtain rA_2.
+attacker(rA_2).
+
+51. By 50, the attacker may know rA_2.
+By 35, the attacker may know sgM((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))),skAM[]).
+By 34, the attacker may know sgE((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))),skAE[]).
+By 28, the attacker may know mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfAG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))))))).
+Using the function 4-tuple the attacker may obtain (rA_2,sgM((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))),skAM[]),sgE((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))),skAE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfAG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))))).
+attacker((rA_2,sgM((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))),skAM[]),sgE((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))),skAE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfAG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))))))))).
+
+52. The message (pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1)) that the attacker may have by 8 may be received at input {52}.
+The message (rA_2,sgM((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))),skAM[]),sgE((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))),skAE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfAG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))))) that the attacker may have by 51 may be received at input {65}.
+So event AcceptB(pkE(skAE[]),pkE(skBE[]),h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))))),kss(kpk(s_1),r_1)) may be executed at {71}.
+event(AcceptB(pkE(skAE[]),pkE(skBE[]),h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))))),kss(kpk(s_1),r_1))).
+
+53. By 52, event(AcceptB(pkE(skAE[]),pkE(skBE[]),h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))))),kss(kpk(s_1),r_1))).
+The goal is reached, represented in the following fact:
+event(AcceptB(pkE(skAE[]),pkE(skBE[]),h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf((kss(kpk(s_1),r_1),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))))),kss(kpk(s_1),r_1))).
+
+
+Unified @sid_1 with @sid_2
+The clause after UnifyDerivationPrecise is
+event(AcceptB(pkE(skAE[]),pkE(skBE[]),h((h((h((pkM(skAM[]),pkE(skAE[]),nA[!1 = @sid],h((lCommit,rA[!1 = @sid])),kpk(s[!1 = @sid]),pkM(skBM[]),pkE(skBE[]),nB_1[xpk_1 = kpk(s[!1 = @sid]),cA_1 = h((lCommit,rA[!1 = @sid])),nA_1 = nA[!1 = @sid],!1 = @sid_2],kct(kpk(s[!1 = @sid]),r[xpk_1 = kpk(s[!1 = @sid]),cA_1 = h((lCommit,rA[!1 = @sid])),nA_1 = nA[!1 = @sid],!1 = @sid_2]))),rB_1[xpk_1 = kpk(s[!1 = @sid]),cA_1 = h((lCommit,rA[!1 = @sid])),nA_1 = nA[!1 = @sid],!1 = @sid_2])),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA[!1 = @sid],h((lCommit,rA[!1 = @sid])),kpk(s[!1 = @sid]),pkM(skBM[]),pkE(skBE[]),nB_1[xpk_1 = kpk(s[!1 = @sid]),cA_1 = h((lCommit,rA[!1 = @sid])),nA_1 = nA[!1 = @sid],!1 = @sid_2],kct(kpk(s[!1 = @sid]),r[xpk_1 = kpk(s[!1 = @sid]),cA_1 = h((lCommit,rA[!1 = @sid])),nA_1 = nA[!1 = @sid],!1 = @sid_2]))),rB_1[xpk_1 = kpk(s[!1 = @sid]),cA_1 = h((lCommit,rA[!1 = @sid])),nA_1 = nA[!1 = @sid],!1 = @sid_2]))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA[!1 = @sid],h((lCommit,rA[!1 = @sid])),kpk(s[!1 = @sid]),pkM(skBM[]),pkE(skBE[]),nB_1[xpk_1 = kpk(s[!1 = @sid]),cA_1 = h((lCommit,rA[!1 = @sid])),nA_1 = nA[!1 = @sid],!1 = @sid_2],kct(kpk(s[!1 = @sid]),r[xpk_1 = kpk(s[!1 = @sid]),cA_1 = h((lCommit,rA[!1 = @sid])),nA_1 = nA[!1 = @sid],!1 = @sid_2]))),rB_1[xpk_1 = kpk(s[!1 = @sid]),cA_1 = h((lCommit,rA[!1 = @sid])),nA_1 = nA[!1 = @sid],!1 = @sid_2]))),skBE[]),mac(kdf((kss(kpk(s[!1 = @sid]),r[xpk_1 = kpk(s[!1 = @sid]),cA_1 = h((lCommit,rA[!1 = @sid])),nA_1 = nA[!1 = @sid],!1 = @sid_2]),kdf(gk[],(lCMix,empty))),(lConfBG,h((h((pkM(skAM[]),pkE(skAE[]),nA[!1 = @sid],h((lCommit,rA[!1 = @sid])),kpk(s[!1 = @sid]),pkM(skBM[]),pkE(skBE[]),nB_1[xpk_1 = kpk(s[!1 = @sid]),cA_1 = h((lCommit,rA[!1 = @sid])),nA_1 = nA[!1 = @sid],!1 = @sid_2],kct(kpk(s[!1 = @sid]),r[xpk_1 = kpk(s[!1 = @sid]),cA_1 = h((lCommit,rA[!1 = @sid])),nA_1 = nA[!1 = @sid],!1 = @sid_2]))),rB_1[xpk_1 = kpk(s[!1 = @sid]),cA_1 = h((lCommit,rA[!1 = @sid])),nA_1 = nA[!1 = @sid],!1 = @sid_2])))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA[!1 = @sid],h((lCommit,rA[!1 = @sid])),kpk(s[!1 = @sid]),pkM(skBM[]),pkE(skBE[]),nB_1[xpk_1 = kpk(s[!1 = @sid]),cA_1 = h((lCommit,rA[!1 = @sid])),nA_1 = nA[!1 = @sid],!1 = @sid_2],kct(kpk(s[!1 = @sid]),r[xpk_1 = kpk(s[!1 = @sid]),cA_1 = h((lCommit,rA[!1 = @sid])),nA_1 = nA[!1 = @sid],!1 = @sid_2]))),rB_1[xpk_1 = kpk(s[!1 = @sid]),cA_1 = h((lCommit,rA[!1 = @sid])),nA_1 = nA[!1 = @sid],!1 = @sid_2])))))),kss(kpk(s[!1 = @sid]),r[xpk_1 = kpk(s[!1 = @sid]),cA_1 = h((lCommit,rA[!1 = @sid])),nA_1 = nA[!1 = @sid],!1 = @sid_2])))
+This clause still contradicts the query.
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new skAM: bitstring creating skAM_2 at {1}
+
+new skAE: bitstring creating skAE_2 at {2}
+
+new skBM: bitstring creating skBM_2 at {3}
+
+new skBE: bitstring creating skBE_2 at {4}
+
+new gk: bitstring creating gk_3 at {5}
+
+out(c, (~M,~M_1,~M_2,~M_3)) with ~M = pkM(skAM_2), ~M_1 = pkE(skAE_2), ~M_2 = pkM(skBM_2), ~M_3 = pkE(skBE_2) at {6}
+
+out(c, (~M_4,~M_5)) with ~M_4 = skAE_2, ~M_5 = skBE_2 at {7}
+
+new s: bitstring creating s_2 at {18} in copy a
+
+new nA: bitstring creating nA_3 at {19} in copy a
+
+new rA: bitstring creating rA_3 at {20} in copy a
+
+out(c, (~M_6,~M_7,~M_8,~M_9,~M_10)) with ~M_6 = pkM(skAM_2), ~M_7 = pkE(skAE_2), ~M_8 = nA_3, ~M_9 = h((lCommit,rA_3)), ~M_10 = kpk(s_2) at {23} in copy a
+
+in(c, (~M,~M_1,~M_8,~M_9,~M_10)) with ~M = pkM(skAM_2), ~M_1 = pkE(skAE_2), ~M_8 = nA_3, ~M_9 = h((lCommit,rA_3)), ~M_10 = kpk(s_2) at {52} in copy a_1
+
+new r: bitstring creating r_3 at {53} in copy a_1
+
+new nB_1: bitstring creating nB_4 at {54} in copy a_1
+
+new rB_1: bitstring creating rB_4 at {55} in copy a_1
+
+event RunB(pkE(skAE_2),pkE(skBE_2),h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)),kss(kpk(s_2),r_3)) at {63} in copy a_1
+
+out(c, (~M_11,~M_12,~M_13,~M_14,~M_15,~M_16,~M_17,~M_18)) with ~M_11 = pkM(skBM_2), ~M_12 = pkE(skBE_2), ~M_13 = nB_4, ~M_14 = kct(kpk(s_2),r_3), ~M_15 = rB_4, ~M_16 = sgM((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBM_2), ~M_17 = sgE((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBE_2), ~M_18 = mac(kdf((kss(kpk(s_2),r_3),kdf(gk_3,(lCMix,empty))),(lConfBG,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))),(tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))) at {64} in copy a_1
+
+in(c, (~M_2,~M_3,~M_13,~M_14,~M_15,~M_16,sgE((tagB,h((h((~M,~M_1,~M_8,~M_9,~M_10,~M_2,~M_3,~M_13,~M_14)),~M_15))),~M_5),~M_18)) with ~M_2 = pkM(skBM_2), ~M_3 = pkE(skBE_2), ~M_13 = nB_4, ~M_14 = kct(kpk(s_2),r_3), ~M_15 = rB_4, ~M_16 = sgM((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBM_2), sgE((tagB,h((h((~M,~M_1,~M_8,~M_9,~M_10,~M_2,~M_3,~M_13,~M_14)),~M_15))),~M_5) = sgE((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBE_2), ~M_18 = mac(kdf((kss(kpk(s_2),r_3),kdf(gk_3,(lCMix,empty))),(lConfBG,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))),(tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))) at {24} in copy a
+
+event AcceptA(pkE(skAE_2),pkE(skBE_2),h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)),kss(kpk(s_2),r_3)) at {31} in copy a
+
+event RunA(pkE(skAE_2),pkE(skBE_2),h((h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)),sgM((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBM_2),sgE((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBE_2),mac(kdf((kss(kpk(s_2),r_3),kdf(gk_3,(lCMix,empty))),(lConfBG,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))),(tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))))),kss(kpk(s_2),r_3)) at {36} in copy a
+
+out(c, (~M_19,~M_20,~M_21,~M_22)) with ~M_19 = rA_3, ~M_20 = sgM((tagA,h((h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)),sgM((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBM_2),sgE((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBE_2),mac(kdf((kss(kpk(s_2),r_3),kdf(gk_3,(lCMix,empty))),(lConfBG,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))),(tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))))))),skAM_2), ~M_21 = sgE((tagA,h((h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)),sgM((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBM_2),sgE((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBE_2),mac(kdf((kss(kpk(s_2),r_3),kdf(gk_3,(lCMix,empty))),(lConfBG,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))),(tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))))))),skAE_2), ~M_22 = mac(kdf((kss(kpk(s_2),r_3),kdf(gk_3,(lCMix,empty))),(lConfAG,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))),(tagA,h((h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)),sgM((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBM_2),sgE((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBE_2),mac(kdf((kss(kpk(s_2),r_3),kdf(gk_3,(lCMix,empty))),(lConfBG,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))),(tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))))))) at {37} in copy a
+
+out(c, ~M_23) with ~M_23 = senc(kdf((kdf(kss(kpk(s_2),r_3),(lSess,h((h((h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)),sgM((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBM_2),sgE((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBE_2),mac(kdf((kss(kpk(s_2),r_3),kdf(gk_3,(lCMix,empty))),(lConfBG,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))),(tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))))),rA_3,sgM((tagA,h((h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)),sgM((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBM_2),sgE((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBE_2),mac(kdf((kss(kpk(s_2),r_3),kdf(gk_3,(lCMix,empty))),(lConfBG,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))),(tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))))))),skAM_2),sgE((tagA,h((h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)),sgM((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBM_2),sgE((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBE_2),mac(kdf((kss(kpk(s_2),r_3),kdf(gk_3,(lCMix,empty))),(lConfBG,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))),(tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))))))),skAE_2),mac(kdf((kss(kpk(s_2),r_3),kdf(gk_3,(lCMix,empty))),(lConfAG,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))),(tagA,h((h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)),sgM((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBM_2),sgE((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBE_2),mac(kdf((kss(kpk(s_2),r_3),kdf(gk_3,(lCMix,empty))),(lConfBG,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))),(tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))))))))))),kdf(gk_3,(lMix,empty))),(lSess5,h((h((h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)),sgM((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBM_2),sgE((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBE_2),mac(kdf((kss(kpk(s_2),r_3),kdf(gk_3,(lCMix,empty))),(lConfBG,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))),(tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))))),rA_3,sgM((tagA,h((h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)),sgM((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBM_2),sgE((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBE_2),mac(kdf((kss(kpk(s_2),r_3),kdf(gk_3,(lCMix,empty))),(lConfBG,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))),(tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))))))),skAM_2),sgE((tagA,h((h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)),sgM((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBM_2),sgE((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBE_2),mac(kdf((kss(kpk(s_2),r_3),kdf(gk_3,(lCMix,empty))),(lConfBG,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))),(tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))))))),skAE_2),mac(kdf((kss(kpk(s_2),r_3),kdf(gk_3,(lCMix,empty))),(lConfAG,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))),(tagA,h((h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)),sgM((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBM_2),sgE((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBE_2),mac(kdf((kss(kpk(s_2),r_3),kdf(gk_3,(lCMix,empty))),(lConfBG,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))),(tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))))))))))),secA) at {41} in copy a
+
+in(c, (~M_19,~M_20,sgE((tagA,h((h((h((~M,~M_1,~M_8,~M_9,~M_10,~M_2,~M_3,~M_13,~M_14)),~M_15)),~M_16,sgE((tagB,h((h((~M,~M_1,~M_8,~M_9,~M_10,~M_2,~M_3,~M_13,~M_14)),~M_15))),~M_5),~M_18))),~M_4),~M_22)) with ~M_19 = rA_3, ~M_20 = sgM((tagA,h((h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)),sgM((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBM_2),sgE((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBE_2),mac(kdf((kss(kpk(s_2),r_3),kdf(gk_3,(lCMix,empty))),(lConfBG,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))),(tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))))))),skAM_2), sgE((tagA,h((h((h((~M,~M_1,~M_8,~M_9,~M_10,~M_2,~M_3,~M_13,~M_14)),~M_15)),~M_16,sgE((tagB,h((h((~M,~M_1,~M_8,~M_9,~M_10,~M_2,~M_3,~M_13,~M_14)),~M_15))),~M_5),~M_18))),~M_4) = sgE((tagA,h((h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)),sgM((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBM_2),sgE((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBE_2),mac(kdf((kss(kpk(s_2),r_3),kdf(gk_3,(lCMix,empty))),(lConfBG,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))),(tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))))))),skAE_2), ~M_22 = mac(kdf((kss(kpk(s_2),r_3),kdf(gk_3,(lCMix,empty))),(lConfAG,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))),(tagA,h((h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)),sgM((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBM_2),sgE((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBE_2),mac(kdf((kss(kpk(s_2),r_3),kdf(gk_3,(lCMix,empty))),(lConfBG,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))),(tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))))))) at {65} in copy a_1
+
+event AcceptB(pkE(skAE_2),pkE(skBE_2),h((h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)),sgM((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBM_2),sgE((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBE_2),mac(kdf((kss(kpk(s_2),r_3),kdf(gk_3,(lCMix,empty))),(lConfBG,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))),(tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))))),kss(kpk(s_2),r_3)) at {71} in copy a_1 (goal)
+
+The event AcceptB(pkE(skAE_2),pkE(skBE_2),h((h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)),sgM((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBM_2),sgE((tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4))),skBE_2),mac(kdf((kss(kpk(s_2),r_3),kdf(gk_3,(lCMix,empty))),(lConfBG,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))),(tagB,h((h((pkM(skAM_2),pkE(skAE_2),nA_3,h((lCommit,rA_3)),kpk(s_2),pkM(skBM_2),pkE(skBE_2),nB_4,kct(kpk(s_2),r_3))),rB_4)))))),kss(kpk(s_2),r_3)) is executed at {71} in copy a_1.
+A trace has been found.
+RESULT not event(AcceptB(a,b,t,k)) is false.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query not attacker(secA[]) is true.
+
+Query not attacker(secB[]) is true.
+
+Query inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is true.
+
+Query inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is true.
+
+Query not event(AcceptA(a,b,t,k)) is false.
+
+Query not event(AcceptB(a,b,t,k)) is false.
+
+--------------------------------------------------------------
+

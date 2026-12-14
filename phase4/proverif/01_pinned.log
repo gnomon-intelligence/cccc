@@ -1,0 +1,212 @@
+Process 0 (that is, the initial process):
+{1}new skAM: bitstring;
+{2}new skAE: bitstring;
+{3}new skBM: bitstring;
+{4}new skBE: bitstring;
+{5}new gk: bitstring;
+{6}out(c, (pkM(skAM),pkE(skAE),pkM(skBM),pkE(skBE)));
+(
+    {7}!
+    {8}let skAM_1: bitstring = skAM in
+    {9}let skAE_1: bitstring = skAE in
+    {10}let pinBM: bitstring = pkM(skBM) in
+    {11}let pinBE: bitstring = pkE(skBE) in
+    {12}let gk_1: bitstring = gk in
+    {13}let pkAM: bitstring = pkM(skAM_1) in
+    {14}let pkAE: bitstring = pkE(skAE_1) in
+    {15}let pkBM: bitstring = pinBM in
+    {16}let pkBE: bitstring = pinBE in
+    {17}new s: bitstring;
+    {18}new nA: bitstring;
+    {19}new rA: bitstring;
+    {20}let xpk: bitstring = kpk(s) in
+    {21}let cA: bitstring = h((lCommit,rA)) in
+    {22}out(c, (pkAM,pkAE,nA,cA,xpk));
+    {23}in(c, (=pkBM,=pkBE,nB: bitstring,ct: bitstring,rB: bitstring,sigBM: bitstring,sigBE: bitstring,macB: bitstring));
+    {24}let th1: bitstring = h((pkAM,pkAE,nA,cA,xpk,pkBM,pkBE,nB,ct)) in
+    {25}let th2: bitstring = h((th1,rB)) in
+    {26}if (vM(pkBM,(tagB,th2),sigBM) = true) then
+    {27}if (vE(pkBE,(tagB,th2),sigBE) = true) then
+    {28}let ss: bitstring = kdec(s,ct) in
+    {29}if (macB = mac(kdf(ss,(lConfB,th2)),(tagB,th2))) then
+    {30}event AcceptA(pkAE,pkBE,th2,ss);
+    {31}let th3: bitstring = h((th2,sigBM,sigBE,macB)) in
+    {32}let sigAM: bitstring = sgM((tagA,th3),skAM_1) in
+    {33}let sigAE: bitstring = sgE((tagA,th3),skAE_1) in
+    {34}let macA: bitstring = mac(kdf(ss,(lConfA,th2)),(tagA,th3)) in
+    {35}event RunA(pkAE,pkBE,th3,ss);
+    {36}out(c, (rA,sigAM,sigAE,macA));
+    {37}let S0: bitstring = kdf(ss,(lSess,h((th3,rA,sigAM,sigAE,macA)))) in
+    {38}let S: bitstring = S0 in
+    {39}out(c, senc(S,secA))
+) | (
+    {40}!
+    {41}let skBM_1: bitstring = skBM in
+    {42}let skBE_1: bitstring = skBE in
+    {43}let pinAM: bitstring = pkM(skAM) in
+    {44}let pinAE: bitstring = pkE(skAE) in
+    {45}let gk_2: bitstring = gk in
+    {46}let pkBM_1: bitstring = pkM(skBM_1) in
+    {47}let pkBE_1: bitstring = pkE(skBE_1) in
+    {48}let pkAM_1: bitstring = pinAM in
+    {49}let pkAE_1: bitstring = pinAE in
+    {50}in(c, (=pkAM_1,=pkAE_1,nA_1: bitstring,cA_1: bitstring,xpk_1: bitstring));
+    {51}new r: bitstring;
+    {52}new nB_1: bitstring;
+    {53}new rB_1: bitstring;
+    {54}let ct_1: bitstring = kct(xpk_1,r) in
+    {55}let ss_1: bitstring = kss(xpk_1,r) in
+    {56}let th1_1: bitstring = h((pkAM_1,pkAE_1,nA_1,cA_1,xpk_1,pkBM_1,pkBE_1,nB_1,ct_1)) in
+    {57}let th2_1: bitstring = h((th1_1,rB_1)) in
+    {58}let sigBM_1: bitstring = sgM((tagB,th2_1),skBM_1) in
+    {59}let sigBE_1: bitstring = sgE((tagB,th2_1),skBE_1) in
+    {60}let macB_1: bitstring = mac(kdf(ss_1,(lConfB,th2_1)),(tagB,th2_1)) in
+    {61}event RunB(pkAE_1,pkBE_1,th2_1,ss_1);
+    {62}out(c, (pkBM_1,pkBE_1,nB_1,ct_1,rB_1,sigBM_1,sigBE_1,macB_1));
+    {63}in(c, (rA_1: bitstring,sigAM_1: bitstring,sigAE_1: bitstring,macA_1: bitstring));
+    {64}if (h((lCommit,rA_1)) = cA_1) then
+    {65}let th3_1: bitstring = h((th2_1,sigBM_1,sigBE_1,macB_1)) in
+    {66}if (vM(pkAM_1,(tagA,th3_1),sigAM_1) = true) then
+    {67}if (vE(pkAE_1,(tagA,th3_1),sigAE_1) = true) then
+    {68}if (macA_1 = mac(kdf(ss_1,(lConfA,th2_1)),(tagA,th3_1))) then
+    {69}event AcceptB(pkAE_1,pkBE_1,th3_1,ss_1);
+    {70}let S0_1: bitstring = kdf(ss_1,(lSess,h((th3_1,rA_1,sigAM_1,sigAE_1,macA_1)))) in
+    {71}let S_1: bitstring = S0_1 in
+    {72}out(c, senc(S_1,secB))
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}new skAM: bitstring;
+{2}new skAE: bitstring;
+{3}new skBM: bitstring;
+{4}new skBE: bitstring;
+{5}new gk: bitstring;
+{6}out(c, (pkM(skAM),pkE(skAE),pkM(skBM),pkE(skBE)));
+(
+    {7}!
+    {17}new s: bitstring;
+    {18}new nA: bitstring;
+    {19}new rA: bitstring;
+    {21}let cA: bitstring = h((lCommit,rA)) in
+    {20}let xpk: bitstring = kpk(s) in
+    {9}let skAE_1: bitstring = skAE in
+    {14}let pkAE: bitstring = pkE(skAE_1) in
+    {8}let skAM_1: bitstring = skAM in
+    {13}let pkAM: bitstring = pkM(skAM_1) in
+    {22}out(c, (pkAM,pkAE,nA,cA,xpk));
+    {11}let pinBE: bitstring = pkE(skBE) in
+    {16}let pkBE: bitstring = pinBE in
+    {10}let pinBM: bitstring = pkM(skBM) in
+    {15}let pkBM: bitstring = pinBM in
+    {23}in(c, (=pkBM,=pkBE,nB: bitstring,ct: bitstring,rB: bitstring,sigBM: bitstring,sigBE: bitstring,macB: bitstring));
+    {24}let th1: bitstring = h((pkAM,pkAE,nA,cA,xpk,pkBM,pkBE,nB,ct)) in
+    {25}let th2: bitstring = h((th1,rB)) in
+    {26}if (vM(pkBM,(tagB,th2),sigBM) = true) then
+    {27}if (vE(pkBE,(tagB,th2),sigBE) = true) then
+    {28}let ss: bitstring = kdec(s,ct) in
+    {29}if (macB = mac(kdf(ss,(lConfB,th2)),(tagB,th2))) then
+    {30}event AcceptA(pkAE,pkBE,th2,ss);
+    {31}let th3: bitstring = h((th2,sigBM,sigBE,macB)) in
+    {35}event RunA(pkAE,pkBE,th3,ss);
+    {34}let macA: bitstring = mac(kdf(ss,(lConfA,th2)),(tagA,th3)) in
+    {33}let sigAE: bitstring = sgE((tagA,th3),skAE_1) in
+    {32}let sigAM: bitstring = sgM((tagA,th3),skAM_1) in
+    {36}out(c, (rA,sigAM,sigAE,macA));
+    {37}let S0: bitstring = kdf(ss,(lSess,h((th3,rA,sigAM,sigAE,macA)))) in
+    {38}let S: bitstring = S0 in
+    {39}out(c, senc(S,secA))
+) | (
+    {40}!
+    {44}let pinAE: bitstring = pkE(skAE) in
+    {49}let pkAE_1: bitstring = pinAE in
+    {43}let pinAM: bitstring = pkM(skAM) in
+    {48}let pkAM_1: bitstring = pinAM in
+    {50}in(c, (=pkAM_1,=pkAE_1,nA_1: bitstring,cA_1: bitstring,xpk_1: bitstring));
+    {51}new r: bitstring;
+    {52}new nB_1: bitstring;
+    {53}new rB_1: bitstring;
+    {54}let ct_1: bitstring = kct(xpk_1,r) in
+    {42}let skBE_1: bitstring = skBE in
+    {47}let pkBE_1: bitstring = pkE(skBE_1) in
+    {41}let skBM_1: bitstring = skBM in
+    {46}let pkBM_1: bitstring = pkM(skBM_1) in
+    {56}let th1_1: bitstring = h((pkAM_1,pkAE_1,nA_1,cA_1,xpk_1,pkBM_1,pkBE_1,nB_1,ct_1)) in
+    {57}let th2_1: bitstring = h((th1_1,rB_1)) in
+    {55}let ss_1: bitstring = kss(xpk_1,r) in
+    {61}event RunB(pkAE_1,pkBE_1,th2_1,ss_1);
+    {60}let macB_1: bitstring = mac(kdf(ss_1,(lConfB,th2_1)),(tagB,th2_1)) in
+    {59}let sigBE_1: bitstring = sgE((tagB,th2_1),skBE_1) in
+    {58}let sigBM_1: bitstring = sgM((tagB,th2_1),skBM_1) in
+    {62}out(c, (pkBM_1,pkBE_1,nB_1,ct_1,rB_1,sigBM_1,sigBE_1,macB_1));
+    {63}in(c, (rA_1: bitstring,sigAM_1: bitstring,sigAE_1: bitstring,macA_1: bitstring));
+    {64}if (h((lCommit,rA_1)) = cA_1) then
+    {65}let th3_1: bitstring = h((th2_1,sigBM_1,sigBE_1,macB_1)) in
+    {66}if (vM(pkAM_1,(tagA,th3_1),sigAM_1) = true) then
+    {67}if (vE(pkAE_1,(tagA,th3_1),sigAE_1) = true) then
+    {68}if (macA_1 = mac(kdf(ss_1,(lConfA,th2_1)),(tagA,th3_1))) then
+    {69}event AcceptB(pkAE_1,pkBE_1,th3_1,ss_1);
+    {70}let S0_1: bitstring = kdf(ss_1,(lSess,h((th3_1,rA_1,sigAM_1,sigAE_1,macA_1)))) in
+    {71}let S_1: bitstring = S0_1 in
+    {72}out(c, senc(S_1,secB))
+)
+
+-- Query not attacker(secA[]) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 122 rules (47 with conclusion selected). Queue: 14 rules.
+Starting query not attacker(secA[])
+RESULT not attacker(secA[]) is true.
+-- Query not attacker(secB[]) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 122 rules (47 with conclusion selected). Queue: 14 rules.
+Starting query not attacker(secB[])
+RESULT not attacker(secB[]) is true.
+-- Query inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 128 rules (47 with conclusion selected). Queue: 18 rules.
+Starting query inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k))
+goal reachable: b-inj-event(RunB(pkE(skAE[]),pkE(skBE[]),h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),kss(kpk(s_1),r_1)),@occ61_1) -> inj-event(AcceptA(pkE(skAE[]),pkE(skBE[]),h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),kss(kpk(s_1),r_1)),@occ30_1)
+The hypothesis occurs strictly before the conclusion.
+Abbreviations:
+nA_2 = nA[!1 = @sid]
+rA_2 = rA[!1 = @sid]
+s_1 = s[!1 = @sid]
+nB_2 = nB_1[xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_1]
+r_1 = r[xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_1]
+rB_2 = rB_1[xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_1]
+@occ30_1 = @occ30[macB = mac(kdf(kss(kpk(s_1),r_1),(lConfB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),sigBE = sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),sigBM = sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),rB = rB_2,ct = kct(kpk(s_1),r_1),nB = nB_2,!1 = @sid]
+@occ61_1 = @occ61[xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_1]
+RESULT inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is true.
+-- Query inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 127 rules (47 with conclusion selected). Queue: 17 rules.
+Starting query inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k))
+goal reachable: b-inj-event(RunA(pkE(skAE[]),pkE(skBE[]),h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf(kss(kpk(s_1),r_1),(lConfB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))))),kss(kpk(s_1),r_1)),@occ35_1) -> inj-event(AcceptB(pkE(skAE[]),pkE(skBE[]),h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf(kss(kpk(s_1),r_1),(lConfB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))))),kss(kpk(s_1),r_1)),@occ69_1)
+The hypothesis occurs strictly before the conclusion.
+Abbreviations:
+nA_2 = nA[!1 = @sid]
+rA_2 = rA[!1 = @sid]
+s_1 = s[!1 = @sid]
+nB_2 = nB_1[xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_1]
+r_1 = r[xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_1]
+rB_2 = rB_1[xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_1]
+@occ69_1 = @occ69[macA_1 = mac(kdf(kss(kpk(s_1),r_1),(lConfA,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf(kss(kpk(s_1),r_1),(lConfB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))))))),sigAE_1 = sgE((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf(kss(kpk(s_1),r_1),(lConfB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))),skAE[]),sigAM_1 = sgM((tagA,h((h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)),sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),mac(kdf(kss(kpk(s_1),r_1),(lConfB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))))))),skAM[]),rA_1 = rA_2,xpk_1 = kpk(s_1),cA_1 = h((lCommit,rA_2)),nA_1 = nA_2,!1 = @sid_1]
+@occ35_1 = @occ35[macB = mac(kdf(kss(kpk(s_1),r_1),(lConfB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),(tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2)))),sigBE = sgE((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBE[]),sigBM = sgM((tagB,h((h((pkM(skAM[]),pkE(skAE[]),nA_2,h((lCommit,rA_2)),kpk(s_1),pkM(skBM[]),pkE(skBE[]),nB_2,kct(kpk(s_1),r_1))),rB_2))),skBM[]),rB = rB_2,ct = kct(kpk(s_1),r_1),nB = nB_2,!1 = @sid]
+RESULT inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is true.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query not attacker(secA[]) is true.
+
+Query not attacker(secB[]) is true.
+
+Query inj-event(AcceptA(a,b,t,k)) ==> inj-event(RunB(a,b,t,k)) is true.
+
+Query inj-event(AcceptB(a,b,t,k)) ==> inj-event(RunA(a,b,t,k)) is true.
+
+--------------------------------------------------------------
+

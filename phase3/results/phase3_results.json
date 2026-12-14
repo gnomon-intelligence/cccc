@@ -1,0 +1,185 @@
+{
+ "walk": "P3W44",
+ "walk_turns": 44,
+ "walk_fresh_this_phase": true,
+ "walk_entropy_bits": 240.64,
+ "libraries": {
+  "cryptography": "51.0.1",
+  "openssl": "OpenSSL 3.5.10 1 Dec 2026",
+  "ML-KEM-768 (primary, FIPS 203)": "cryptography.hazmat.primitives.asymmetric.mlkem -> OpenSSL 3.5",
+  "ML-KEM-768 (independent cross-check)": "kyber-py 1.2.0 (pure Python)",
+  "argon2-cffi": "25.1.0",
+  "pillow": "13.0.0"
+ },
+ "mlkem_interop": {
+  "kyberpy_encaps_to_openssl_key_ok": true,
+  "openssl_encaps_to_kyberpy_key_ok": true,
+  "ek_bytes": 1184,
+  "ct_bytes": 1088,
+  "ss_bytes": 32
+ },
+ "handshake": {
+  "S_equal": true,
+  "transcript_equal": true,
+  "msg1_bytes": 1216,
+  "msg2_bytes": 1120,
+  "key_confirmation_ok": true
+ },
+ "cover": {
+  "cue_lists_equal_both_sides": true,
+  "n_turns": 45,
+  "codebook_keyed_from": "S via HKDF(k_cue), no pre-shared file",
+  "dialogue_present": true,
+  "dialogue_turns_found": 45,
+  "dialogue_sha256": "f2ccf33410be8b1f"
+ },
+ "roundtrip": {
+  "path_transported_equal": true,
+  "file_roundtrip_ok": true,
+  "ciphertext_bytes": 100028,
+  "payload_bytes": 100000
+ },
+ "timings_ms_single_run": {
+  "bob_keygen (ML-KEM-768 + X25519)": 0.2,
+  "alice_encaps+X25519+HKDF": 0.25,
+  "bob_decaps+X25519+HKDF": 0.1,
+  "alice_send_path (AES-GCM under k_path)": 0.18,
+  "bob_recv_path": 0.04,
+  "alice_seal (spectral chain + Argon2id + AES-256-GCM, 100 KB)": 48.36,
+  "bob_open (spectral chain + Argon2id + AES-256-GCM, 100 KB)": 44.95,
+  "total_protocol_wall_ms (one pass, both parties, incl. path+file)": 69051.9
+ },
+ "tests_wrong_inputs": {
+  "correct path + correct S": "DECRYPTED",
+  "one step changed (turn 22)": "AUTH FAIL (InvalidTag)",
+  "one turn dropped": "AUTH FAIL (InvalidTag)",
+  "two adjacent steps swapped": "AUTH FAIL (InvalidTag)",
+  "path reversed": "AUTH FAIL (InvalidTag)",
+  "correct path, WRONG S (random)": "AUTH FAIL (InvalidTag)",
+  "correct path + S, spectral layer removed": "AUTH FAIL (InvalidTag)",
+  "correct path + S, cover dialogue altered (AAD)": "AUTH FAIL (InvalidTag)",
+  "ciphertext bit flipped": "AUTH FAIL (InvalidTag)",
+  "path transport blob: wrong session (other S)": "AUTH FAIL (InvalidTag)"
+ },
+ "mitm": {
+  "passive_swap": {
+   "S_alice_equals_S_bob": false,
+   "bob_decrypts_alice_path": "AUTH FAIL (InvalidTag)",
+   "key_confirmation_matches": false
+  },
+  "full_relay": {
+   "mallory_recovered_path": true,
+   "bob_got_valid_path": true,
+   "both_legs_authenticate_in_protocol": true,
+   "conclusion": "cryptography alone does not detect a relaying MITM: only comparing public-key fingerprints does"
+  },
+  "fingerprints_differ": {
+   "bob_key_as_seen_by_alice_vs_real": true,
+   "alice_bundle_as_seen_by_bob_vs_real": true
+  },
+  "swatches_clearly_different_colour_of_16": 11
+ },
+ "fingerprint_images": {
+  "honest_bob": "phase3/results/fingerprint_bob_honest.png",
+  "honest_alice": "phase3/results/fingerprint_alice_honest.png",
+  "mitm_alice_sees": "phase3/results/fingerprint_MITM_what_alice_received.png",
+  "mitm_real_bob": "phase3/results/fingerprint_MITM_real_bob.png",
+  "mitm_comparison": "phase3/results/fingerprint_MITM_comparison.png"
+ },
+ "fingerprint_render_ms": 17.042,
+ "derive_mode": {
+  "graph_nodes_with_edges": 787,
+  "graph_edges": 844,
+  "turns": 9,
+  "both_parties_same_path": true,
+  "restarts_needed": 16,
+  "different_S_gives_different_path": true,
+  "example_path_labels": [
+   "[concept label redacted]",
+   "[concept label redacted]",
+   "[concept label redacted]",
+   "[concept label redacted]",
+   "[concept label redacted]",
+   "[concept label redacted]",
+   "[concept label redacted]",
+   "[concept label redacted]",
+   "[concept label redacted]",
+   "[concept label redacted]"
+  ],
+  "walk_entropy_bits_if_chosen_at_random": 10.6,
+  "derive_ms": 0.274,
+  "both_derive_same_key": true
+ },
+ "spectral": {
+  "dimensions": 95,
+  "band_counts": {
+   "radio": 11,
+   "microwave": 10,
+   "infrared": 11,
+   "visible": 31,
+   "ultraviolet": 9,
+   "x-ray": 17,
+   "gamma": 6
+  },
+  "rgb_of_first_chain_point": [
+   0,
+   15,
+   158
+  ],
+  "chain_steps": 44,
+  "chain_distance_range_1_16_units": [
+   10948,
+   17258
+  ],
+  "digest_equal_both_parties": true,
+  "digest_differs_with_other_S": true,
+  "triangle_inequality_holds_on_2000_random_triples": true,
+  "match_search_example": {
+   "target_distance_1_16_units": 11452,
+   "pairs_found_within_0.5_unit": 170,
+   "ms": 492.1
+  },
+  "public_mapping_distance_leak_W44A": {
+   "bucket_1": {
+    "mean_candidates_surviving_of_60": 1,
+    "mean_bits_revealed_per_distance": 5.92,
+    "steps_uniquely_identified": 44
+   },
+   "bucket_16": {
+    "mean_candidates_surviving_of_60": 1.16,
+    "mean_bits_revealed_per_distance": 5.77,
+    "steps_uniquely_identified": 38
+   },
+   "bucket_160": {
+    "mean_candidates_surviving_of_60": 2.11,
+    "mean_bits_revealed_per_distance": 5.06,
+    "steps_uniquely_identified": 19
+   },
+   "bucket_800": {
+    "mean_candidates_surviving_of_60": 6.84,
+    "mean_bits_revealed_per_distance": 3.39,
+    "steps_uniquely_identified": 3
+   }
+  },
+  "keyed_shuffle_effect_on_one_pair": {
+   "unshuffled_distance": 14345,
+   "shuffled_mean": 14647,
+   "shuffled_stdev": 748,
+   "shuffled_min": 11873,
+   "shuffled_max": 16794
+  },
+  "chain_ms_44_steps": 2.048
+ },
+ "timings_ms_median": {
+  "ML-KEM-768 keygen, OpenSSL": 0.088,
+  "ML-KEM-768 encaps, OpenSSL": 0.021,
+  "ML-KEM-768 decaps, OpenSSL": 0.032,
+  "ML-KEM-768 keygen, kyber-py": 2.605,
+  "ML-KEM-768 encaps, kyber-py": 3.404,
+  "ML-KEM-768 decaps, kyber-py": 4.631,
+  "full hybrid handshake (both sides)": 0.367,
+  "Argon2id (64 MiB, t=3, p=4)": 44.233,
+  "derive_key = spectral chain + Argon2id + HKDF": 43.448,
+  "AES-256-GCM encrypt 100 KB": 0.01
+ }
+}

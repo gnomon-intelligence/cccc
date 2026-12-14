@@ -1,0 +1,6 @@
+cryptography==51.0.1
+kyber-py==1.2.0
+dilithium-py==1.5.1
+numpy==2.5.5
+pillow==13.0.0
+argon2-cffi==25.1.0

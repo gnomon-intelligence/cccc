@@ -1,0 +1,273 @@
+{
+ "xwing_kat": {
+  "vectors": 3,
+  "all_pass": true,
+  "detail": [
+   {
+    "keygen_pk": true,
+    "decaps_ss": true,
+    "encaps_derand_ss_ct": true
+   },
+   {
+    "keygen_pk": true,
+    "decaps_ss": true,
+    "encaps_derand_ss_ct": true
+   },
+   {
+    "keygen_pk": true,
+    "decaps_ss": true,
+    "encaps_derand_ss_ct": true
+   }
+  ]
+ },
+ "honest": {
+  "S_equal": true,
+  "SAS_equal": true,
+  "SAS_words_per_session": 5,
+  "message_bytes": {
+   "M1": 3264,
+   "M2": 6573,
+   "M3": 3437
+  },
+  "identity_public_key_bytes": 1984,
+  "hybrid_signature_bytes": 3373,
+  "handshake_ms_median_30": 1.49
+ },
+ "relay_mitm": {
+  "A. unauthenticated (no pinned keys, SAS not compared) - phase-3-like": {
+   "alice": "accepted",
+   "bob": "accepted",
+   "mitm_succeeds": true,
+   "alice_and_bob_share_S": false,
+   "mallory_has_alice_S": true,
+   "mallory_has_bob_S": true,
+   "SAS_match": false,
+   "SAS_alice": [
+    "[concept label redacted]",
+    "[concept label redacted]",
+    "[concept label redacted]",
+    "[concept label redacted]",
+    "[concept label redacted]"
+   ],
+   "SAS_bob": [
+    "[concept label redacted]",
+    "[concept label redacted]",
+    "[concept label redacted]",
+    "[concept label redacted]",
+    "[concept label redacted]"
+   ]
+  },
+  "B. pinned keys; Mallory uses her own identity": {
+   "alice": "REJECTED at M2: responder identity is not the pinned key",
+   "bob": "REJECTED at M1: initiator identity is not the pinned key",
+   "mitm_succeeds": false
+  },
+  "C. pinned keys; Mallory claims Bob/Alice public keys but signs with her own keys": {
+   "alice": "REJECTED at M2: responder signature invalid (ML-DSA-65 ok=False, Ed25519 ok=False)",
+   "bob": "REJECTED at M3: initiator signature invalid (ML-DSA-65 ok=False, Ed25519 ok=False)",
+   "mitm_succeeds": false
+  },
+  "D. pinned keys; Mallory STOLE both Ed25519 keys (classical break), own ML-DSA": {
+   "alice": "REJECTED at M2: responder signature invalid (ML-DSA-65 ok=False, Ed25519 ok=True)",
+   "bob": "REJECTED at M3: initiator signature invalid (ML-DSA-65 ok=False, Ed25519 ok=True)",
+   "mitm_succeeds": false
+  },
+  "E. pinned keys; Mallory STOLE both ML-DSA-65 keys, own Ed25519": {
+   "alice": "REJECTED at M2: responder signature invalid (ML-DSA-65 ok=True, Ed25519 ok=False)",
+   "bob": "REJECTED at M3: initiator signature invalid (ML-DSA-65 ok=True, Ed25519 ok=False)",
+   "mitm_succeeds": false
+  },
+  "F. pinned keys; Mallory STOLE Bob's full identity only": {
+   "alice": "accepted",
+   "bob": "REJECTED at M3: initiator signature invalid (ML-DSA-65 ok=False, Ed25519 ok=False)",
+   "mitm_succeeds": false
+  },
+  "G. pinned keys; Mallory STOLE BOTH parties' full identities (out of scope: total compromise)": {
+   "alice": "accepted",
+   "bob": "accepted",
+   "mitm_succeeds": true,
+   "alice_and_bob_share_S": false,
+   "mallory_has_alice_S": true,
+   "mallory_has_bob_S": true,
+   "SAS_match": false,
+   "SAS_alice": [
+    "[concept label redacted]",
+    "[concept label redacted]",
+    "[concept label redacted]",
+    "[concept label redacted]",
+    "[concept label redacted]"
+   ],
+   "SAS_bob": [
+    "[concept label redacted]",
+    "[concept label redacted]",
+    "[concept label redacted]",
+    "[concept label redacted]",
+    "[concept label redacted]"
+   ]
+  }
+ },
+ "relay_mitm_phase3_reference": {
+  "mallory_recovered_path": true,
+  "bob_got_valid_path": true,
+  "both_legs_authenticate_in_protocol": true,
+  "conclusion": "cryptography alone does not detect a relaying MITM: only comparing public-key fingerprints does"
+ },
+ "replay": {
+  "old M2 to a new Alice session": "rejected: responder signature invalid (ML-DSA-65 ok=False, Ed25519 ok=False)",
+  "old M1+M3 to a new Bob session": "rejected: initiator signature invalid (ML-DSA-65 ok=False, Ed25519 ok=False)"
+ },
+ "tamper": {
+  "trials_per_field": 40,
+  "fields": {
+   "M1.idA": {
+    "rejected: initiator identity is not the pinned key": 40
+   },
+   "M1.nA": {
+    "rejected: responder signature invalid": 40
+   },
+   "M1.cA": {
+    "rejected: responder signature invalid": 40
+   },
+   "M1.xpk": {
+    "rejected: responder signature invalid": 37,
+    "rejected (exception ValueError)": 3
+   },
+   "M2.idB": {
+    "rejected: responder identity is not the pinned key": 40
+   },
+   "M2.nB": {
+    "rejected: responder signature invalid": 40
+   },
+   "M2.ct": {
+    "rejected: responder signature invalid": 40
+   },
+   "M2.rB": {
+    "rejected: responder signature invalid": 40
+   },
+   "M2.sigB": {
+    "rejected: responder signature invalid": 40
+   },
+   "M2.macB": {
+    "rejected: responder key confirmation failed": 40
+   },
+   "M3.rA": {
+    "rejected: SAS commitment does not open": 40
+   },
+   "M3.sigA": {
+    "rejected: initiator signature invalid": 40
+   },
+   "M3.macA": {
+    "rejected: initiator key confirmation failed": 40
+   }
+  },
+  "total_trials": 520,
+  "total_completed": 0
+ },
+ "sas": {
+  "wordlist": "private 555-entry concept word list (not published)",
+  "N_words": 555,
+  "bits_per_word": 9.116,
+  "words_per_SAS": 5,
+  "bits_5": 45.58,
+  "bits_4": 36.47,
+  "bits_6": 54.7,
+  "mitm_success_per_attempt_5_words": 1.8990442497873848e-14,
+  "detection_probability_5_words": 0.999999999999981,
+  "full_protocol_relay_runs": 300,
+  "relay_handshakes_completed_without_SAS_check": 300,
+  "relay_runs_where_SAS_matched": 0,
+  "monte_carlo_short_SAS": {
+   "1 word": {
+    "trials": 400000,
+    "matches": 714,
+    "observed_rate": 0.001785,
+    "theory": 0.0018018018018018018
+   },
+   "2 word": {
+    "trials": 1500000,
+    "matches": 5,
+    "observed_rate": 3.3333333333333333e-06,
+    "theory": 3.2464897329762196e-06
+   }
+  },
+  "grinding_without_commitment": {
+   "1 word": {
+    "experiments": 300,
+    "mean_tries": 524.1,
+    "expected": 555
+   },
+   "2 word": {
+    "experiments": 3,
+    "mean_tries": 91611.3,
+    "expected": 308025
+   },
+   "5 words, extrapolated": {
+    "expected_tries": 52658067346875,
+    "log2": 45.58,
+    "python_single_core_seconds_per_try": 2.4183983001421438e-06,
+    "single_core_years": 4.0
+   }
+  },
+  "example_SAS_honest_session": [
+   "[concept label redacted]",
+   "[concept label redacted]",
+   "[concept label redacted]",
+   "[concept label redacted]",
+   "[concept label redacted]"
+  ]
+ },
+ "private_graph": {
+  "secret_file": "local mode-600 file (not included in this release)",
+  "secret_file_mode": "0o600",
+  "secret_bits": 256,
+  "nodes": 935,
+  "out_degree": 8,
+  "path_steps": 9,
+  "S2_equal_both_sides": true,
+  "path_nodes_equal": true,
+  "analytic_path_bits_attacker_knows_S_not_graph": 88.81,
+  "analytic_bits_attacker_knows_neither": "min(KEM security, 256-bit graph secret)",
+  "phase3_public_graph_derive_mode_bits": 10.6,
+  "empirical": {
+   "random_graphs": 20000,
+   "distinct_paths": 20000,
+   "true_path_hits_by_random_graph_guess": 0,
+   "per_step_entropy_bits": [
+    0.0,
+    9.87,
+    9.87,
+    9.87,
+    9.87,
+    9.87,
+    9.87,
+    9.87,
+    9.87,
+    9.87
+   ],
+   "max_per_step_bits": 9.87
+  },
+  "leakage_if_paths_are_revealed": {
+   "10": {
+    "edges_learned": 90,
+    "of_edges": 7480,
+    "new_sessions_fully_predictable_given_S": 0.0
+   },
+   "100": {
+    "edges_learned": 856,
+    "of_edges": 7480,
+    "new_sessions_fully_predictable_given_S": 0.0
+   },
+   "1000": {
+    "edges_learned": 5104,
+    "of_edges": 7480,
+    "new_sessions_fully_predictable_given_S": 0.055
+   },
+   "10000": {
+    "edges_learned": 7469,
+    "of_edges": 7480,
+    "new_sessions_fully_predictable_given_S": 0.998
+   }
+  }
+ },
+ "private_graph_ms": 1.92
+}

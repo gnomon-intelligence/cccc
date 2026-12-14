@@ -1,0 +1,31 @@
+# gitleaks configuration: default rules plus one allowlisted file and allowlisted public hashes.
+# phase4/vectors/wp_aes_gcm_test.json holds public Project Wycheproof AES-GCM test keys (byte-identical to
+# C2SP/wycheproof testvectors_v1/aes_gcm_test.json); they trigger generic-api-key false positives.
+title = "cccc"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Public Wycheproof AES-GCM test vectors"
+paths = [
+  '''(^|/)phase4/vectors/wp_aes_gcm_test\.json$''',
+]
+# Public values that trigger generic-api-key false positives: the ACVP-Server commit c719d09 (tag v1.1.0.44) cited in
+# phase5/validate5.py and phase5/kat_crosscheck5.py, and the SHA-256 digests of the public test-vector files recorded in
+# phase5/results/validation5.json.
+regexes = [
+  '''c719d09ba78c58c8a2083f0967c23fafb2e088bc''',
+  '''d4f2771fcb883f8cb77503b6e10416b0e2d4f7c20f5cd4998fa387a3b8ac9c8c''',
+  '''ba88872cab864233a00a440bd8702fc6592ab28c46f556d608c82e36a6b0d3b6''',
+  '''4854f7925098fab1a5d934ad9d18c7173588257fded326749977630d5fe9173a''',
+  '''42d4cf0816c9998fd43259ffd28773944be096a94dff2140346fa3f6de75f055''',
+  '''1708c2d54d17a53577cd56694c002ef7a6687baaf05d567a077fee770a56d713''',
+  '''985e5ecc172e181eaf49e89508b9470dcf478002eb7e8559c707eb42dc97dfe7''',
+  '''ea80ffebac085e21cb9d3e903e7fa2b448d96702da5b31f061d0b83b430b74b3''',
+  '''bb2b462a38b251cb52a2aede706d6d4b62b26864f4e80c95497507ddb07c5f1e''',
+  '''1ca235f61928421a173a171780beb00264ae9155dc33c52a11e1766cc7979034''',
+  '''c59c067ae794c343df575dd90f6f7458f51881b11a22d6e9d8677c8d9ee21e90''',
+  '''35c3f5231cf25cc640b524d403461deee9e49441d5d915a3a25b2c8ff5adbe7d''',
+  '''409efe197550b22985b4a0419418a0c5f2c2b193426c55bd998399ec8d3e614d''',
+]

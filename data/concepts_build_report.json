@@ -1,0 +1,155 @@
+{
+ "entries": 1024,
+ "entries_per_word_count": {
+  "1": 309,
+  "2": 355,
+  "3": 209,
+  "4": 151
+ },
+ "mix_target": {
+  "1": 289,
+  "2": 371,
+  "3": 228,
+  "4": 136
+ },
+ "mean_words_per_five_entry_check": 10.99,
+ "mean_syllables_per_five_entry_check": 19.63,
+ "bits_per_entry": 10.0,
+ "bits_five_entries": 50.0,
+ "thresholds": {
+  "SIM_MAX": 0.62,
+  "TOKEN_SIM_MAX": 0.7,
+  "ZIPF_SINGLE": 1.8,
+  "ZIPF_PART": 1.8,
+  "MAX_SYLL": {
+   "1": 5,
+   "2": 6,
+   "3": 7,
+   "4": 9,
+   "5": 11,
+   "6": 13
+  },
+  "PHON_DIST_MIN": 2,
+  "START_PHONES": 4,
+  "word_letters": [
+   3,
+   15
+  ]
+ },
+ "model": "sentence-transformers/all-MiniLM-L6-v2",
+ "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+ "closest_pair_similarity": {
+  "max": 0.6195565462112427,
+  "mean_nearest_neighbour": 0.48190873861312866,
+  "median_nearest_neighbour": 0.47462525963783264,
+  "p95_nearest_neighbour": 0.5924689769744873,
+  "top_pairs": [
+   [
+    "pitter patter rain",
+    "thimble full of rain",
+    0.6196
+   ],
+   [
+    "dancing with the dunes",
+    "dune grass",
+    0.6189
+   ],
+   [
+    "a crab that decorates",
+    "fiddler crab",
+    0.6183
+   ],
+   [
+    "pins and needles",
+    "rutile needles",
+    0.6175
+   ],
+   [
+    "flame tube",
+    "sodium flame",
+    0.6169
+   ],
+   [
+    "sunbeam",
+    "sundial",
+    0.6164
+   ],
+   [
+    "a bundle of joy",
+    "the pursuit of happiness",
+    0.6142
+   ],
+   [
+    "hot ice sculpture",
+    "kinetic sculpture",
+    0.6123
+   ],
+   [
+    "bowline knot",
+    "reef knot",
+    0.6118
+   ],
+   [
+    "bears catching salmon",
+    "salmon against the current",
+    0.6113
+   ],
+   [
+    "squeaking ice",
+    "thawing spring ice",
+    0.6099
+   ],
+   [
+    "meandering river bends",
+    "river that flows uphill",
+    0.609
+   ],
+   [
+    "autumn of burning maples",
+    "maple sugaring",
+    0.6089
+   ],
+   [
+    "an archipelago at sunrise",
+    "sunrise seen from orbit",
+    0.604
+   ],
+   [
+    "midnight sun glow",
+    "sunbeam",
+    0.6022
+   ]
+  ]
+ },
+ "filter_removals": {
+  "candidates (data/concept_candidates.txt)": 1423,
+  "shape (word count outside MIX, non-letters, or starts/ends with a stopword)": 7,
+  "manual review exclusion": 60,
+  "word not common enough (wordfreq Zipf)": 12,
+  "name, place, or brand": 9,
+  "topic filter (religious, political, violent, sexual, drug, disease, people, etc.)": 19,
+  "not in CMU pronouncing dictionary": 17,
+  "too many syllables for its word count": 4,
+  "plural or inflected form": 1,
+  "after per-entry filters": 1294,
+  "candidates per word count after filters": {
+   "1": 401,
+   "2": 466,
+   "3": 248,
+   "4": 179
+  },
+  "leading word is a WordNet synonym / direct hypernym of an accepted leading word": 69,
+  "leading word (or its stem / compound part) already leads an accepted entry": 143,
+  "opening word shares its first 4 phonemes with an accepted entry": 27,
+  "leading-word embedding similarity >= 0.7 (near-synonym leading word)": 15,
+  "entry embedding similarity >= 0.62 (near-synonym / paraphrase)": 16,
+  "entries per word count": {
+   "1": 309,
+   "2": 355,
+   "3": 209,
+   "4": 151
+  }
+ },
+ "manual_exclusions": 631,
+ "sha256": "2929e0db0ffe70d01853e04056a4e8f6bc75bdd07aecd91b894e6bb3d8d89621"
+}
