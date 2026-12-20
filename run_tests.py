@@ -5,7 +5,7 @@ The runners overwrite result files in place, so they are run in a temporary copy
 ProVerif 2.05 must be installed separately; point PROVERIF at the binary (see README). Usage: python run_tests.py"""
 import os, sys, shutil, subprocess, tempfile, time
 ROOT = os.path.dirname(os.path.abspath(__file__))
-SCRIPTS = ['phase5/validate5.py', 'phase5/kat_crosscheck5.py', 'phase5/test_confirm_mac5.py', 'phase5/run_phase5_ake.py',
+SCRIPTS = ['phase5/validate5.py', 'phase5/kat_crosscheck5.py', 'phase5/test_confirm_mac5.py', 'phase5/test_wire5.py', 'phase5/test_vectors5.py', 'phase5/run_phase5_ake.py',
            'phase5/run_phase5_fp.py', 'phase5/proverif_models5.py', 'phase5/constant_time5.py',
            'phase4/validate.py', 'phase4/run_phase4_ake.py', 'phase4/run_phase4_fp.py', 'phase4/proverif_models.py',
            'phase3/trilateration_demo.py']

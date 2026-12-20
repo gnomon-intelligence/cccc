@@ -38,6 +38,8 @@ Individual scripts (each overwrites its own result files):
 python phase5/validate5.py        # NIST ACVP, Wycheproof and RFC test vectors -> phase5/results/validation5.json
 python phase5/kat_crosscheck5.py  # ML-KEM / ML-DSA differential checks against the validated references -> phase5/results/kat_crosscheck5.json
 python phase5/test_confirm_mac5.py   # CCC/5.1 graph-keyed key confirmation: honest, relay, tampered-tag and no-G regression tests
+python phase5/test_wire5.py       # wire encoding (ordered field concatenation): lengths 3,264 / 6,573 / 3,437, round trips, malformed lengths
+python phase5/test_vectors5.py    # deterministic handshake vectors in phase5/vectors/cccc-handshake-vectors.json, reproduced byte for byte
 python phase5/run_phase5_ake.py   # handshake, relay, tampering, replay and leakage tests -> phase5/results/phase5_ake_results.json
 python phase5/run_phase5_fp.py    # 128-bit fingerprint statistics and images -> phase5/results/fingerprint128_*
 python phase5/constant_time5.py   # dudect-style timing-leakage measurement -> phase5/results/constant_time5.json

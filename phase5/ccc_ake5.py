@@ -69,7 +69,6 @@ def hverify(pub, msg, sig):
     try: ed25519.Ed25519PublicKey.from_public_bytes(pub[LEN_M_PK:]).verify(sig[LEN_M_SIG:], SIG_CTX + msg); oke = True
     except (InvalidSignature, ValueError): oke = False
     return okm, oke
-def id_fingerprint(pub): return H(b'CCC/4 identity fingerprint', pub)
 
 # ------------------------------------------------------------------ SAS word list
 DATA = os.path.join(ROOT, 'data')
@@ -115,7 +114,9 @@ def _finish(ss, th3, rA, M3, graph_key=None):
         g_mix, g_edges = graph_subkeys(graph_key)
         S = hkdf(lp(S0, g_mix), fin, b'CCC/5 session secret (graph-secret mixed)')
     sess = {'S0': S0, 'S': S, 'transcript': fin, 'sas': sas_chain(H(b'CCC/4 SAS', th3, rA))}
-    for k in ('path', 'conf', 'cue', 'walk'): sess['k_' + k] = hkdf(S, fin, b'CCC/4 ' + k.encode())
+    # Derived keys: k_path (used by the test harness for AES-256-GCM test messages) and k_walk (graph path).
+    # The earlier k_conf and k_cue were derived here but never read by any phase 5 code, test or ProVerif model; they are no longer derived.
+    for k in ('path', 'walk'): sess['k_' + k] = hkdf(S, fin, b'CCC/4 ' + k.encode())
     if graph_key is not None:   # cover / verification only: carries no key material into S
         sess['graph_path'] = graph_path(sess['k_walk'], g_edges)
     return sess
@@ -193,3 +194,43 @@ def graph_path(k_walk, gk, steps=GRAPH_STEPS):
         cur = graph_neighbors(gk, cur)[_u(k_walk, b'step', struct.pack('>H', j), mod=GRAPH_DEG)]; path.append(cur)
     return path
 def path_bytes(path): return b'CCC4P' + b''.join(bytes.fromhex(NODES[i]) for i in path)
+
+# ------------------------------------------------------------------ wire encoding (ordered field concatenation)
+# Canonical encoding: the fields of each message concatenated in the order below, with no framing, tags or length
+# prefixes. Every field has a fixed length, so the message length alone identifies the split.
+WIRE_FIELDS = {
+    'M1': (('idA', LEN_M_PK + LEN_E_PK), ('nA', 32), ('cA', 32), ('xpk', 1216)),
+    'M2': (('idB', LEN_M_PK + LEN_E_PK), ('nB', 32), ('ct', 1120), ('rB', 32), ('sigB', LEN_M_SIG + 64), ('macB', 32)),
+    'M3': (('rA', 32), ('sigA', LEN_M_SIG + 64), ('macA', 32)),
+}
+WIRE_LENGTHS = {m: sum(n for _, n in f) for m, f in WIRE_FIELDS.items()}   # M1 3264, M2 6573, M3 3437
+
+def serialize(msg_type, fields):
+    """Encode an M1, M2 or M3 field map as bytes by concatenating its fields in canonical order."""
+    if msg_type not in WIRE_FIELDS: raise ValueError('unknown message type %r' % (msg_type,))
+    out = []
+    for name, n in WIRE_FIELDS[msg_type]:
+        v = fields[name]
+        if not isinstance(v, (bytes, bytearray)) or len(v) != n:
+            raise ValueError('%s.%s must be %d octets' % (msg_type, name, n))
+        out.append(bytes(v))
+    extra = set(fields) - {name for name, _ in WIRE_FIELDS[msg_type]}
+    if extra: raise ValueError('%s has unexpected fields %s' % (msg_type, sorted(extra)))
+    return b''.join(out)
+
+def deserialize(msg_type, data):
+    """Decode bytes produced by serialize(). Raises Reject unless the length is exactly the message length."""
+    if msg_type not in WIRE_FIELDS: raise ValueError('unknown message type %r' % (msg_type,))
+    if len(data) != WIRE_LENGTHS[msg_type]:
+        raise Reject('%s must be exactly %d octets, got %d' % (msg_type, WIRE_LENGTHS[msg_type], len(data)))
+    out, i = {}, 0
+    for name, n in WIRE_FIELDS[msg_type]:
+        out[name] = bytes(data[i:i + n]); i += n
+    return out
+
+def serialize_m1(M1): return serialize('M1', M1)
+def serialize_m2(M2): return serialize('M2', M2)
+def serialize_m3(M3): return serialize('M3', M3)
+def deserialize_m1(data): return deserialize('M1', data)
+def deserialize_m2(data): return deserialize('M2', data)
+def deserialize_m3(data): return deserialize('M3', data)
